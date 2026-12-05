@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>toon-props gallery</title>
+<style>
+  :root { --bg:#f4effa; --card:#fff; --ink:#2b2540; --mute:#6f6788; --line:#e1d8f0; --acc:#6b4fd1; --ok:#2e9e62; --bad:#d94f4f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif; }
+  canvas#gl { position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:20; }
+  header { position:sticky; top:0; z-index:30; background:#fffd; backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:10px 16px; display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  header h1 { font-size:16px; margin:0 8px 0 0; }
+  header .nav { display:flex; gap:6px; flex-wrap:wrap; }
+  header .nav a { color:var(--acc); text-decoration:none; background:#efe9fb; padding:2px 9px; border-radius:99px; font-size:12px; }
+  header input[type=search] { padding:5px 9px; border:1px solid var(--line); border-radius:8px; min-width:160px; }
+  button, select { font:inherit; border:1px solid var(--line); background:#fff; border-radius:7px; padding:3px 9px; cursor:pointer; color:var(--ink); }
+  button:hover { border-color:var(--acc); }
+  button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+  .stat { color:var(--mute); font-size:12px; margin-left:auto; }
+  main { padding:8px 16px 80px; max-width:1500px; margin:0 auto; }
+  section.prop { margin-top:26px; scroll-margin-top:70px; }
+  section.prop h2 { margin:0; font-size:22px; }
+  section.prop .desc { margin:2px 0; color:var(--mute); max-width:900px; }
+  section.prop .tags { color:#9b93b3; font-size:12px; margin-bottom:10px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  .card.ok { border-color:var(--ok); box-shadow:0 0 0 1px var(--ok) inset; }
+  .card.bad { border-color:var(--bad); box-shadow:0 0 0 1px var(--bad) inset; }
+  .card .head { padding:8px 11px 4px; min-height:66px; }
+  .card .head b { font-size:15px; }
+  .card .head small { display:block; color:var(--mute); line-height:1.3; }
+  .card .view { height:270px; cursor:grab; touch-action:none; }
+  .card .view:active { cursor:grabbing; }
+  .card .row { padding:5px 10px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; border-top:1px solid #f1ecf8; }
+  .card .row button { font-size:12px; padding:2px 7px; }
+  .card .sw { display:flex; gap:3px; flex-wrap:wrap; }
+  .card .sw input { width:22px; height:22px; padding:0; border:1px solid var(--line); border-radius:5px; background:none; cursor:pointer; }
+  .card .info { color:var(--mute); font-size:11px; }
+  .card .rev { display:flex; gap:5px; align-items:center; }
+  .card .rev input[type=text] { flex:1; min-width:80px; padding:2px 6px; border:1px solid var(--line); border-radius:6px; display:none; font-size:12px; }
+  .card.bad .rev input[type=text] { display:block; }
+  .card .rev button.yes.sel { background:var(--ok); color:#fff; border-color:var(--ok); }
+  .card .rev button.no.sel { background:var(--bad); color:#fff; border-color:var(--bad); }
+  dialog { border:1px solid var(--line); border-radius:12px; max-width:640px; width:90vw; z-index:40; }
+  dialog textarea { width:100%; height:240px; font:12px/1.4 ui-monospace,monospace; }
+  .hint { color:var(--mute); font-size:12px; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<header>
+  <h1>toon-props gallery</h1>
+  <input id="q" type="search" placeholder="filter: jar, door, lamp ...">
+  <button id="pause">pause</button>
+  <button id="rand">recolor all</button>
+  <button id="resetall">reset all</button>
+  <button id="copy">copy review</button>
+  <span class="stat" id="stat"></span>
+  <div class="nav" id="nav"></div>
+</header>
+<main>
+  <p class="hint">Every card is a live 3D object. <b>Drag</b> to orbit, <b>double-click</b> to reset the view, click a <b>verb</b> to play it (click several to chain them), use the <b>colour chips</b> to recolour a slot, then mark <b>✓ / ✗</b> and use <b>copy review</b> to send me your notes.</p>
+  <div id="root"></div>
+</main>
+<dialog id="dlg"><p><b>Your review</b> — copy this and paste it back to me.</p><textarea id="out" readonly></textarea><p><button id="close">close</button></p></dialog>
+<script>/*BUNDLE*/</script>
+</body>
+</html>

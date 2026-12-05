@@ -1,0 +1,26 @@
+{
+  "name": "toon-props",
+  "version": "0.1.0",
+  "description": "Parametric 3D toon props for the cartoon-story-short skill: variants, color slots, deterministic animation verbs.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./manifest.json": "./manifest.json"
+  },
+  "scripts": {
+    "validate": "node tools/validate.mjs",
+    "manifest": "node tools/build-manifest.mjs",
+    "gallery": "node tools/build-gallery.mjs",
+    "preview": "node tools/serve.mjs",
+    "previews": "python3 tools/render_previews.py"
+  },
+  "peerDependencies": {
+    "three": ">=0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,7055 @@
+{
+  "library": "toon-props",
+  "version": "0.1.0",
+  "units": "metres, y up, origin at the base centre, front faces +z",
+  "props": {
+    "vessel": {
+      "id": "vessel",
+      "name": "Vessel",
+      "category": "containers",
+      "tags": [
+        "jar",
+        "vase",
+        "bottle",
+        "mug",
+        "urn",
+        "pot",
+        "container",
+        "liquid",
+        "ancient",
+        "kitchen"
+      ],
+      "description": "Jars, vases, bottles, mugs and urns from one lathe builder. Optional lid or cork, handles, bands, label, liquid level and a crack that can spread.",
+      "colorSlots": {
+        "body": "#c8553d",
+        "handle": "#c8553d",
+        "trim": "#f0c98a",
+        "lid": "#8a3b2b",
+        "label": "#f3e6c8",
+        "liquid": "#5ec2e0",
+        "crack": "#2a1d2e"
+      },
+      "params": {
+        "height": {
+          "type": "number",
+          "default": 1,
+          "min": 0.2,
+          "max": 3,
+          "desc": "shell height in metres (lid not included)"
+        },
+        "width": {
+          "type": "number",
+          "default": 0.9,
+          "min": 0.15,
+          "max": 2.5,
+          "desc": "widest diameter in metres"
+        },
+        "bands": {
+          "type": "number",
+          "default": 1,
+          "min": 0,
+          "max": 3,
+          "desc": "decorative rings (integer 0-3)"
+        },
+        "handles": {
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 2,
+          "desc": "side handles (integer 0-2)"
+        },
+        "lid": {
+          "type": "enum",
+          "default": "dome",
+          "options": [
+            "dome",
+            "cork",
+            "none"
+          ],
+          "desc": "what closes the mouth"
+        },
+        "label": {
+          "type": "boolean",
+          "default": false,
+          "desc": "wrap-around label on the front"
+        },
+        "fill": {
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "desc": "liquid level, 0 = empty (visible from above when open)"
+        },
+        "cracked": {
+          "type": "boolean",
+          "default": false,
+          "desc": "start with the crack fully shown"
+        }
+      },
+      "verbs": {
+        "pop_in": {
+          "description": "Scale up from nothing with an overshoot. The prop is hidden until the clip starts.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pop_out": {
+          "description": "Shrink to nothing and stay hidden.",
+          "defaultDur": 0.3,
+          "params": {},
+          "common": true
+        },
+        "drop_in": {
+          "description": "Fall from above and bounce to rest. Hidden until the clip starts.",
+          "defaultDur": 0.8,
+          "params": {
+            "height": {
+              "default": 2.5,
+              "desc": "start height in metres"
+            }
+          },
+          "common": true
+        },
+        "shake": {
+          "description": "Quick decaying rattle (impact, fear, rumble). Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.07,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 14,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "wobble": {
+          "description": "Slow sway that settles. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "amp": {
+              "default": 0.16,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 3,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "bounce": {
+          "description": "Hop up and down. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "height": {
+              "default": 0.3,
+              "desc": "metres"
+            },
+            "count": {
+              "default": 2,
+              "desc": "integer hops"
+            }
+          },
+          "common": true
+        },
+        "squash": {
+          "description": "Cartoon squash-and-stretch pulse. Returns to rest.",
+          "defaultDur": 0.4,
+          "params": {
+            "amount": {
+              "default": 0.22,
+              "desc": "0..0.5"
+            }
+          },
+          "common": true
+        },
+        "spin": {
+          "description": "Turn around the vertical axis by whole turns (looks identical at rest).",
+          "defaultDur": 0.8,
+          "params": {
+            "turns": {
+              "default": 1,
+              "desc": "integer turns"
+            }
+          },
+          "common": true
+        },
+        "turn": {
+          "description": "Rotate around the vertical axis and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": true
+        },
+        "slide": {
+          "description": "Move by an offset and stay there.",
+          "defaultDur": 0.8,
+          "params": {
+            "x": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "y": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "z": {
+              "default": 0,
+              "desc": "metres"
+            }
+          },
+          "common": true
+        },
+        "glow": {
+          "description": "Warm emissive glow. pulses=0 ramps up and stays; pulses>0 flashes that many times and returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "intensity": {
+              "default": 0.7,
+              "desc": "0..1"
+            },
+            "color": {
+              "default": "#ffd27a",
+              "desc": "hex"
+            },
+            "pulses": {
+              "default": 0,
+              "desc": "integer"
+            }
+          },
+          "common": true
+        },
+        "glow_off": {
+          "description": "Fade any glow back to nothing.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "open": {
+          "description": "Lift the lid or cork off and slide it to the side (no-op when lid is \"none\").",
+          "defaultDur": 0.5,
+          "params": {
+            "dir": {
+              "default": 1,
+              "desc": "1 = right, -1 = left"
+            },
+            "dist": {
+              "default": 0.9,
+              "desc": "sideways distance as a fraction of width"
+            }
+          },
+          "common": false
+        },
+        "close": {
+          "description": "Put the lid back on.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": false
+        },
+        "crack": {
+          "description": "A crack grows from the lip down the front and stays.",
+          "defaultDur": 0.8,
+          "params": {
+            "amount": {
+              "default": 1,
+              "desc": "0..1 how far it spreads"
+            }
+          },
+          "common": false
+        },
+        "fill": {
+          "description": "Liquid level rises or falls to a level and stays.",
+          "defaultDur": 1.2,
+          "params": {
+            "level": {
+              "default": 0.8,
+              "desc": "0..1"
+            }
+          },
+          "common": false
+        },
+        "tilt": {
+          "description": "Lean the whole vessel to pour, and stay leaning.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 55,
+              "desc": "degrees, + leans right"
+            }
+          },
+          "common": false
+        }
+      },
+      "demo": [
+        {
+          "verb": "pop_in",
+          "at": 0,
+          "dur": 0.4
+        },
+        {
+          "verb": "shake",
+          "at": 1.2,
+          "dur": 0.6
+        },
+        {
+          "verb": "crack",
+          "at": 2,
+          "dur": 0.8
+        },
+        {
+          "verb": "open",
+          "at": 3,
+          "dur": 0.5
+        }
+      ],
+      "variants": {
+        "jar": {
+          "description": "Round clay jar with a domed lid. The classic hero object.",
+          "colors": {
+            "body": "#c8553d",
+            "handle": "#c8553d",
+            "trim": "#f0c98a",
+            "lid": "#8a3b2b",
+            "label": "#f3e6c8",
+            "liquid": "#5ec2e0",
+            "crack": "#2a1d2e"
+          },
+          "params": {
+            "height": 1,
+            "width": 0.9,
+            "bands": 1,
+            "handles": 0,
+            "lid": "dome",
+            "label": false,
+            "fill": 0,
+            "cracked": false
+          },
+          "size": {
+            "w": 0.93,
+            "h": 1.302,
+            "d": 0.93
+          },
+          "anchors": [
+            "top",
+            "front",
+            "base"
+          ],
+          "parts": [
+            "tilt",
+            "body",
+            "band_0",
+            "lid",
+            "lid_body",
+            "lid_knob",
+            "liquid",
+            "crack"
+          ]
+        },
+        "vase": {
+          "description": "Tall flared vase, open mouth.",
+          "colors": {
+            "body": "#3f8fb0",
+            "handle": "#3f8fb0",
+            "trim": "#f5d58a",
+            "lid": "#8a3b2b",
+            "label": "#f3e6c8",
+            "liquid": "#5ec2e0",
+            "crack": "#2a1d2e"
+          },
+          "params": {
+            "height": 1.3,
+            "width": 0.7,
+            "bands": 1,
+            "handles": 0,
+            "lid": "none",
+            "label": false,
+            "fill": 0,
+            "cracked": false
+          },
+          "size": {
+            "w": 0.532,
+            "h": 1.3,
+            "d": 0.532
+          },
+          "anchors": [
+            "top",
+            "front",
+            "base"
+          ],
+          "parts": [
+            "tilt",
+            "body",
+            "band_0",
+            "liquid",
+            "crack"
+          ]
+        },
+        "bottle": {
+          "description": "Amber bottle with a cork and a front label.",
+          "colors": {
+            "body": "#b9692f",
+            "handle": "#b9692f",
+            "trim": "#f0c98a",
+            "lid": "#d9b27c",
+            "label": "#f3e6c8",
+            "liquid": "#e0a23c",
+            "crack": "#2a1d2e"
+          },
+          "params": {
+            "height": 1.1,
+            "width": 0.42,
+            "bands": 0,
+            "handles": 0,
+            "lid": "cork",
+            "label": true,
+            "fill": 0,
+            "cracked": false
+          },
+          "size": {
+            "w": 0.42,
+            "h": 1.166,
+            "d": 0.412
+          },
+          "anchors": [
+            "top",
+            "front",
+            "base"
+          ],
+          "parts": [
+            "tilt",
+            "body",
+            "label",
+            "lid",
+            "lid_body",
+            "liquid",
+            "crack"
+          ]
+        },
+        "mug": {
+          "description": "Handled mug, filled with something hot.",
+          "colors": {
+            "body": "#e56f5e",
+            "handle": "#e56f5e",
+            "trim": "#f0c98a",
+            "lid": "#8a3b2b",
+            "label": "#f3e6c8",
+            "liquid": "#6b3a22",
+            "crack": "#2a1d2e"
+          },
+          "params": {
+            "height": 0.5,
+            "width": 0.5,
+            "bands": 0,
+            "handles": 1,
+            "lid": "none",
+            "label": false,
+            "fill": 0.75,
+            "cracked": false
+          },
+          "size": {
+            "w": 0.638,
+            "h": 0.5,
+            "d": 0.508
+          },
+          "anchors": [
+            "top",
+            "front",
+            "base",
+            "handle"
+          ],
+          "parts": [
+            "tilt",
+            "body",
+            "handle_r",
+            "liquid",
+            "crack"
+          ]
+        },
+        "urn": {
+          "description": "Two-handled ancient urn with two bands.",
+          "colors": {
+            "body": "#c58a4a",
+            "handle": "#c58a4a",
+            "trim": "#3a2f4f",
+            "lid": "#8a3b2b",
+            "label": "#f3e6c8",
+            "liquid": "#5ec2e0",
+            "crack": "#2a1d2e"
+          },
+          "params": {
+            "height": 1.3,
+            "width": 0.8,
+            "bands": 2,
+            "handles": 2,
+            "lid": "none",
+            "label": false,
+            "fill": 0,
+            "cracked": false
+          },
+          "size": {
+            "w": 1.267,
+            "h": 1.3,
+            "d": 0.805
+          },
+          "anchors": [
+            "top",
+            "front",
+            "base",
+            "handle"
+          ],
+          "parts": [
+            "tilt",
+            "body",
+            "band_0",
+            "band_1",
+            "handle_r",
+            "handle_l",
+            "liquid",
+            "crack"
+          ]
+        }
+      }
+    },
+    "door": {
+      "id": "door",
+      "name": "Door",
+      "category": "architecture",
+      "tags": [
+        "door",
+        "entrance",
+        "gate",
+        "prison",
+        "cell",
+        "shop",
+        "house",
+        "knock",
+        "slam"
+      ],
+      "description": "A door in its frame: wood, double doors, arched, iron-bar cell door and glass shop door. Opens, closes, knocks and slams. Optional wall slab so it can stand alone.",
+      "colorSlots": {
+        "door": "#9a6a3f",
+        "frame": "#5a3d28",
+        "trim": "#6e4a2e",
+        "metal": "#d9b04a",
+        "glass": "#bfe6f5",
+        "wall": "#e9d3ad",
+        "dark": "#1d1b2e"
+      },
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 1,
+          "min": 0.6,
+          "max": 3,
+          "desc": "opening width in metres"
+        },
+        "height": {
+          "type": "number",
+          "default": 2.1,
+          "min": 1.2,
+          "max": 4,
+          "desc": "opening height in metres"
+        },
+        "ajar": {
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "desc": "start partly open, 0 = closed, 1 = fully open"
+        },
+        "wall": {
+          "type": "boolean",
+          "default": false,
+          "desc": "add a wall slab around the doorway"
+        },
+        "wallWidth": {
+          "type": "number",
+          "default": 3.4,
+          "min": 1.5,
+          "max": 12,
+          "desc": "wall slab width in metres"
+        }
+      },
+      "verbs": {
+        "pop_in": {
+          "description": "Scale up from nothing with an overshoot. The prop is hidden until the clip starts.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pop_out": {
+          "description": "Shrink to nothing and stay hidden.",
+          "defaultDur": 0.3,
+          "params": {},
+          "common": true
+        },
+        "drop_in": {
+          "description": "Fall from above and bounce to rest. Hidden until the clip starts.",
+          "defaultDur": 0.8,
+          "params": {
+            "height": {
+              "default": 2.5,
+              "desc": "start height in metres"
+            }
+          },
+          "common": true
+        },
+        "shake": {
+          "description": "Quick decaying rattle (impact, fear, rumble). Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.07,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 14,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "wobble": {
+          "description": "Slow sway that settles. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "amp": {
+              "default": 0.16,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 3,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "bounce": {
+          "description": "Hop up and down. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "height": {
+              "default": 0.3,
+              "desc": "metres"
+            },
+            "count": {
+              "default": 2,
+              "desc": "integer hops"
+            }
+          },
+          "common": true
+        },
+        "squash": {
+          "description": "Cartoon squash-and-stretch pulse. Returns to rest.",
+          "defaultDur": 0.4,
+          "params": {
+            "amount": {
+              "default": 0.22,
+              "desc": "0..0.5"
+            }
+          },
+          "common": true
+        },
+        "spin": {
+          "description": "Turn around the vertical axis by whole turns (looks identical at rest).",
+          "defaultDur": 0.8,
+          "params": {
+            "turns": {
+              "default": 1,
+              "desc": "integer turns"
+            }
+          },
+          "common": true
+        },
+        "turn": {
+          "description": "Rotate around the vertical axis and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": true
+        },
+        "slide": {
+          "description": "Move by an offset and stay there.",
+          "defaultDur": 0.8,
+          "params": {
+            "x": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "y": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "z": {
+              "default": 0,
+              "desc": "metres"
+            }
+          },
+          "common": true
+        },
+        "glow": {
+          "description": "Warm emissive glow. pulses=0 ramps up and stays; pulses>0 flashes that many times and returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "intensity": {
+              "default": 0.7,
+              "desc": "0..1"
+            },
+            "color": {
+              "default": "#ffd27a",
+              "desc": "hex"
+            },
+            "pulses": {
+              "default": 0,
+              "desc": "integer"
+            }
+          },
+          "common": true
+        },
+        "glow_off": {
+          "description": "Fade any glow back to nothing.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "open": {
+          "description": "Swing the door open and hold.",
+          "defaultDur": 0.6,
+          "params": {
+            "angle": {
+              "default": 100,
+              "desc": "degrees"
+            },
+            "dir": {
+              "default": 1,
+              "desc": "1 = toward the camera, -1 = away"
+            }
+          },
+          "common": false
+        },
+        "close": {
+          "description": "Swing the door shut gently.",
+          "defaultDur": 0.5,
+          "params": {},
+          "common": false
+        },
+        "slam": {
+          "description": "Shut hard: fast close, then the whole door rattles.",
+          "defaultDur": 0.22,
+          "params": {},
+          "common": false
+        },
+        "knock": {
+          "description": "Door flexes with each knock. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "times": {
+              "default": 3,
+              "desc": "integer knocks"
+            }
+          },
+          "common": false
+        }
+      },
+      "demo": [
+        {
+          "verb": "knock",
+          "at": 0.2,
+          "dur": 0.9
+        },
+        {
+          "verb": "open",
+          "at": 1.4,
+          "dur": 0.7
+        },
+        {
+          "verb": "slam",
+          "at": 2.8,
+          "dur": 0.22
+        }
+      ],
+      "variants": {
+        "wood": {
+          "description": "Plain wooden door with two panels and a brass knob.",
+          "colors": {
+            "door": "#9a6a3f",
+            "frame": "#5a3d28",
+            "trim": "#6e4a2e",
+            "metal": "#d9b04a",
+            "glass": "#bfe6f5",
+            "wall": "#e9d3ad",
+            "dark": "#1d1b2e"
+          },
+          "params": {
+            "width": 1,
+            "height": 2.1,
+            "ajar": 0,
+            "wall": false,
+            "wallWidth": 3.4
+          },
+          "size": {
+            "w": 1.24,
+            "h": 2.22,
+            "d": 0.264
+          },
+          "anchors": [
+            "center",
+            "floor_front",
+            "floor_back",
+            "handle"
+          ],
+          "parts": [
+            "frame",
+            "leaf"
+          ]
+        },
+        "double": {
+          "description": "Wide double doors with gold trim.",
+          "colors": {
+            "door": "#a8443a",
+            "frame": "#4a2f2a",
+            "trim": "#f0c98a",
+            "metal": "#d9b04a",
+            "glass": "#bfe6f5",
+            "wall": "#e9d3ad",
+            "dark": "#1d1b2e"
+          },
+          "params": {
+            "width": 1.8,
+            "height": 2.3,
+            "ajar": 0,
+            "wall": false,
+            "wallWidth": 4
+          },
+          "size": {
+            "w": 2.04,
+            "h": 2.42,
+            "d": 0.264
+          },
+          "anchors": [
+            "center",
+            "floor_front",
+            "floor_back",
+            "handle"
+          ],
+          "parts": [
+            "frame",
+            "leaf_l",
+            "leaf_r"
+          ]
+        },
+        "arched": {
+          "description": "Arched plank door with iron straps and a ring handle, in a stone frame.",
+          "colors": {
+            "door": "#4f79a8",
+            "frame": "#e8d8b8",
+            "trim": "#2f3b52",
+            "metal": "#4a4e5c",
+            "glass": "#bfe6f5",
+            "wall": "#c9b99a",
+            "dark": "#1d1b2e"
+          },
+          "params": {
+            "width": 1.2,
+            "height": 2.5,
+            "ajar": 0,
+            "wall": false,
+            "wallWidth": 3.4
+          },
+          "size": {
+            "w": 1.44,
+            "h": 2.62,
+            "d": 0.26
+          },
+          "anchors": [
+            "center",
+            "floor_front",
+            "floor_back",
+            "handle"
+          ],
+          "parts": [
+            "frame",
+            "leaf",
+            "ring"
+          ]
+        },
+        "cell": {
+          "description": "Iron-bar cell door with a lock box, in a stone frame.",
+          "colors": {
+            "door": "#6d7384",
+            "frame": "#8c8478",
+            "trim": "#565b6b",
+            "metal": "#4a4e5c",
+            "glass": "#bfe6f5",
+            "wall": "#a39b8e",
+            "dark": "#1d1b2e"
+          },
+          "params": {
+            "width": 1.1,
+            "height": 2.2,
+            "ajar": 0,
+            "wall": false,
+            "wallWidth": 3.4
+          },
+          "size": {
+            "w": 1.34,
+            "h": 2.32,
+            "d": 0.265
+          },
+          "anchors": [
+            "center",
+            "floor_front",
+            "floor_back",
+            "handle"
+          ],
+          "parts": [
+            "frame",
+            "leaf",
+            "lock"
+          ]
+        },
+        "glass": {
+          "description": "Glass shop door with a push bar and kick plate.",
+          "colors": {
+            "door": "#3d4a63",
+            "frame": "#2f3a52",
+            "trim": "#59678a",
+            "metal": "#c0c6d4",
+            "glass": "#bfe6f5",
+            "wall": "#e8c9a0",
+            "dark": "#1d1b2e"
+          },
+          "params": {
+            "width": 1.3,
+            "height": 2.2,
+            "ajar": 0,
+            "wall": false,
+            "wallWidth": 3.4
+          },
+          "size": {
+            "w": 1.54,
+            "h": 2.32,
+            "d": 0.26
+          },
+          "anchors": [
+            "center",
+            "floor_front",
+            "floor_back",
+            "handle"
+          ],
+          "parts": [
+            "frame",
+            "leaf",
+            "glass"
+          ]
+        }
+      }
+    },
+    "chest": {
+      "id": "chest",
+      "name": "Chest",
+      "category": "containers",
+      "tags": [
+        "chest",
+        "treasure",
+        "suitcase",
+        "luggage",
+        "box",
+        "crate",
+        "lockbox",
+        "safe",
+        "coins",
+        "gems",
+        "secret"
+      ],
+      "description": "Hinged-lid containers with optional contents (coins, gems, papers) and a light that shines out when opened.",
+      "colorSlots": {
+        "body": "#9a6a3f",
+        "lid": "#9a6a3f",
+        "band": "#e0b13d",
+        "lock": "#e0b13d",
+        "inside": "#3a2433",
+        "gold": "#f2c94c",
+        "gem": "#e5586e",
+        "gem2": "#4aa3e0",
+        "paper": "#f6ecd2",
+        "light": "#fff1b0"
+      },
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 1.2,
+          "min": 0.3,
+          "max": 3,
+          "desc": "metres, left to right"
+        },
+        "depth": {
+          "type": "number",
+          "default": 0.7,
+          "min": 0.2,
+          "max": 2,
+          "desc": "metres, front to back"
+        },
+        "height": {
+          "type": "number",
+          "default": 0.5,
+          "min": 0.1,
+          "max": 1.5,
+          "desc": "height of the base box (lid extra)"
+        },
+        "lidHeight": {
+          "type": "number",
+          "default": 0.18,
+          "min": 0.04,
+          "max": 0.6,
+          "desc": "thickness of a flat lid (domed lids use depth / 2)"
+        },
+        "contents": {
+          "type": "enum",
+          "default": "coins",
+          "options": [
+            "coins",
+            "gems",
+            "papers",
+            "none"
+          ],
+          "desc": "what sits inside"
+        },
+        "open": {
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "desc": "start partly open, 0 = closed, 1 = fully open"
+        }
+      },
+      "verbs": {
+        "pop_in": {
+          "description": "Scale up from nothing with an overshoot. The prop is hidden until the clip starts.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pop_out": {
+          "description": "Shrink to nothing and stay hidden.",
+          "defaultDur": 0.3,
+          "params": {},
+          "common": true
+        },
+        "drop_in": {
+          "description": "Fall from above and bounce to rest. Hidden until the clip starts.",
+          "defaultDur": 0.8,
+          "params": {
+            "height": {
+              "default": 2.5,
+              "desc": "start height in metres"
+            }
+          },
+          "common": true
+        },
+        "shake": {
+          "description": "Quick decaying rattle (impact, fear, rumble). Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.07,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 14,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "wobble": {
+          "description": "Slow sway that settles. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "amp": {
+              "default": 0.16,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 3,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "bounce": {
+          "description": "Hop up and down. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "height": {
+              "default": 0.3,
+              "desc": "metres"
+            },
+            "count": {
+              "default": 2,
+              "desc": "integer hops"
+            }
+          },
+          "common": true
+        },
+        "squash": {
+          "description": "Cartoon squash-and-stretch pulse. Returns to rest.",
+          "defaultDur": 0.4,
+          "params": {
+            "amount": {
+              "default": 0.22,
+              "desc": "0..0.5"
+            }
+          },
+          "common": true
+        },
+        "spin": {
+          "description": "Turn around the vertical axis by whole turns (looks identical at rest).",
+          "defaultDur": 0.8,
+          "params": {
+            "turns": {
+              "default": 1,
+              "desc": "integer turns"
+            }
+          },
+          "common": true
+        },
+        "turn": {
+          "description": "Rotate around the vertical axis and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": true
+        },
+        "slide": {
+          "description": "Move by an offset and stay there.",
+          "defaultDur": 0.8,
+          "params": {
+            "x": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "y": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "z": {
+              "default": 0,
+              "desc": "metres"
+            }
+          },
+          "common": true
+        },
+        "glow": {
+          "description": "Warm emissive glow. pulses=0 ramps up and stays; pulses>0 flashes that many times and returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "intensity": {
+              "default": 0.7,
+              "desc": "0..1"
+            },
+            "color": {
+              "default": "#ffd27a",
+              "desc": "hex"
+            },
+            "pulses": {
+              "default": 0,
+              "desc": "integer"
+            }
+          },
+          "common": true
+        },
+        "glow_off": {
+          "description": "Fade any glow back to nothing.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "open": {
+          "description": "Swing the lid open and hold.",
+          "defaultDur": 0.6,
+          "params": {
+            "angle": {
+              "default": 105,
+              "desc": "degrees"
+            }
+          },
+          "common": false
+        },
+        "close": {
+          "description": "Close the lid.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": false
+        },
+        "rattle": {
+          "description": "Lid chatters against the box, as if something inside wants out. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "times": {
+              "default": 4,
+              "desc": "integer rattles"
+            },
+            "amp": {
+              "default": 5,
+              "desc": "degrees"
+            }
+          },
+          "common": false
+        },
+        "shine": {
+          "description": "Light pours out of the open chest. level 0 turns it off.",
+          "defaultDur": 0.8,
+          "params": {
+            "level": {
+              "default": 1,
+              "desc": "0..1"
+            }
+          },
+          "common": false
+        }
+      },
+      "demo": [
+        {
+          "verb": "rattle",
+          "at": 0.2,
+          "dur": 0.7
+        },
+        {
+          "verb": "open",
+          "at": 1.2,
+          "dur": 0.6
+        },
+        {
+          "verb": "shine",
+          "at": 1.4,
+          "dur": 0.9
+        },
+        {
+          "verb": "close",
+          "at": 3.2,
+          "dur": 0.4
+        }
+      ],
+      "variants": {
+        "treasure": {
+          "description": "Domed wooden treasure chest with gold bands and a gold lock.",
+          "colors": {
+            "body": "#9a6a3f",
+            "lid": "#9a6a3f",
+            "band": "#e0b13d",
+            "lock": "#e0b13d",
+            "inside": "#3a2433",
+            "gold": "#f2c94c",
+            "gem": "#e5586e",
+            "gem2": "#4aa3e0",
+            "paper": "#f6ecd2",
+            "light": "#fff1b0"
+          },
+          "params": {
+            "width": 1.2,
+            "depth": 0.7,
+            "height": 0.5,
+            "lidHeight": 0.18,
+            "contents": "coins",
+            "open": 0
+          },
+          "size": {
+            "w": 1.224,
+            "h": 0.87,
+            "d": 0.799
+          },
+          "anchors": [
+            "inside",
+            "front",
+            "top"
+          ],
+          "parts": [
+            "base",
+            "lining",
+            "lid",
+            "lid_shell",
+            "lock",
+            "contents",
+            "light"
+          ]
+        },
+        "suitcase": {
+          "description": "Hard suitcase with two latches and a carry handle.",
+          "colors": {
+            "body": "#3b6fb6",
+            "lid": "#3b6fb6",
+            "band": "#2a2f48",
+            "lock": "#d8d8e0",
+            "inside": "#3a2433",
+            "gold": "#f2c94c",
+            "gem": "#e5586e",
+            "gem2": "#4aa3e0",
+            "paper": "#f6ecd2",
+            "light": "#fff1b0"
+          },
+          "params": {
+            "width": 1.05,
+            "depth": 0.65,
+            "height": 0.22,
+            "lidHeight": 0.2,
+            "contents": "papers",
+            "open": 0
+          },
+          "size": {
+            "w": 1.05,
+            "h": 0.592,
+            "d": 0.69
+          },
+          "anchors": [
+            "inside",
+            "front",
+            "top"
+          ],
+          "parts": [
+            "base",
+            "lining",
+            "lid",
+            "lid_shell",
+            "handle",
+            "contents",
+            "light"
+          ]
+        },
+        "lockbox": {
+          "description": "Small steel lock box with a padlock.",
+          "colors": {
+            "body": "#6f7a93",
+            "lid": "#7d88a2",
+            "band": "#4a4e5c",
+            "lock": "#e0b13d",
+            "inside": "#3a2433",
+            "gold": "#f2c94c",
+            "gem": "#e5586e",
+            "gem2": "#4aa3e0",
+            "paper": "#f6ecd2",
+            "light": "#fff1b0"
+          },
+          "params": {
+            "width": 0.62,
+            "depth": 0.4,
+            "height": 0.24,
+            "lidHeight": 0.1,
+            "contents": "papers",
+            "open": 0
+          },
+          "size": {
+            "w": 0.62,
+            "h": 0.346,
+            "d": 0.475
+          },
+          "anchors": [
+            "inside",
+            "front",
+            "top"
+          ],
+          "parts": [
+            "base",
+            "lining",
+            "lid",
+            "lid_shell",
+            "lock",
+            "contents",
+            "light"
+          ]
+        },
+        "crate": {
+          "description": "Rough wooden crate with slats and a loose lid.",
+          "colors": {
+            "body": "#c18a55",
+            "lid": "#b87c48",
+            "band": "#8a5a35",
+            "lock": "#e0b13d",
+            "inside": "#3a2433",
+            "gold": "#f2c94c",
+            "gem": "#e5586e",
+            "gem2": "#4aa3e0",
+            "paper": "#f6ecd2",
+            "light": "#fff1b0"
+          },
+          "params": {
+            "width": 0.95,
+            "depth": 0.7,
+            "height": 0.55,
+            "lidHeight": 0.07,
+            "contents": "gems",
+            "open": 0
+          },
+          "size": {
+            "w": 0.962,
+            "h": 0.787,
+            "d": 0.73
+          },
+          "anchors": [
+            "inside",
+            "front",
+            "top"
+          ],
+          "parts": [
+            "base",
+            "lining",
+            "lid",
+            "lid_shell",
+            "contents",
+            "light"
+          ]
+        }
+      }
+    },
+    "book": {
+      "id": "book",
+      "name": "Book",
+      "category": "paper",
+      "tags": [
+        "book",
+        "diary",
+        "notebook",
+        "ledger",
+        "journal",
+        "reading",
+        "school",
+        "account",
+        "secret"
+      ],
+      "description": "Books that open and flip pages: hardcover, spiral notebook, thick ledger and a diary with a clasp.",
+      "colorSlots": {
+        "cover": "#3f6fd1",
+        "pages": "#f6ecd2",
+        "ink": "#8a8399",
+        "accent": "#e9c46a",
+        "ribbon": "#d94f4f",
+        "metal": "#cfd3dc"
+      },
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 0.7,
+          "min": 0.2,
+          "max": 2,
+          "desc": "cover width in metres (spine to fore-edge)"
+        },
+        "length": {
+          "type": "number",
+          "default": 1,
+          "min": 0.25,
+          "max": 2.5,
+          "desc": "cover length in metres (top to bottom)"
+        },
+        "thickness": {
+          "type": "number",
+          "default": 0.16,
+          "min": 0.04,
+          "max": 0.5,
+          "desc": "closed thickness in metres"
+        },
+        "pose": {
+          "type": "enum",
+          "default": "flat",
+          "options": [
+            "flat",
+            "upright"
+          ],
+          "desc": "lying on a table, or standing facing the camera"
+        },
+        "lines": {
+          "type": "boolean",
+          "default": true,
+          "desc": "draw faint text lines on the pages"
+        },
+        "open": {
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "desc": "start open, 0 = closed, 1 = fully open"
+        }
+      },
+      "verbs": {
+        "pop_in": {
+          "description": "Scale up from nothing with an overshoot. The prop is hidden until the clip starts.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pop_out": {
+          "description": "Shrink to nothing and stay hidden.",
+          "defaultDur": 0.3,
+          "params": {},
+          "common": true
+        },
+        "drop_in": {
+          "description": "Fall from above and bounce to rest. Hidden until the clip starts.",
+          "defaultDur": 0.8,
+          "params": {
+            "height": {
+              "default": 2.5,
+              "desc": "start height in metres"
+            }
+          },
+          "common": true
+        },
+        "shake": {
+          "description": "Quick decaying rattle (impact, fear, rumble). Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.07,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 14,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "wobble": {
+          "description": "Slow sway that settles. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "amp": {
+              "default": 0.16,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 3,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "bounce": {
+          "description": "Hop up and down. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "height": {
+              "default": 0.3,
+              "desc": "metres"
+            },
+            "count": {
+              "default": 2,
+              "desc": "integer hops"
+            }
+          },
+          "common": true
+        },
+        "squash": {
+          "description": "Cartoon squash-and-stretch pulse. Returns to rest.",
+          "defaultDur": 0.4,
+          "params": {
+            "amount": {
+              "default": 0.22,
+              "desc": "0..0.5"
+            }
+          },
+          "common": true
+        },
+        "spin": {
+          "description": "Turn around the vertical axis by whole turns (looks identical at rest).",
+          "defaultDur": 0.8,
+          "params": {
+            "turns": {
+              "default": 1,
+              "desc": "integer turns"
+            }
+          },
+          "common": true
+        },
+        "turn": {
+          "description": "Rotate around the vertical axis and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": true
+        },
+        "slide": {
+          "description": "Move by an offset and stay there.",
+          "defaultDur": 0.8,
+          "params": {
+            "x": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "y": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "z": {
+              "default": 0,
+              "desc": "metres"
+            }
+          },
+          "common": true
+        },
+        "glow": {
+          "description": "Warm emissive glow. pulses=0 ramps up and stays; pulses>0 flashes that many times and returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "intensity": {
+              "default": 0.7,
+              "desc": "0..1"
+            },
+            "color": {
+              "default": "#ffd27a",
+              "desc": "hex"
+            },
+            "pulses": {
+              "default": 0,
+              "desc": "integer"
+            }
+          },
+          "common": true
+        },
+        "glow_off": {
+          "description": "Fade any glow back to nothing.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "open": {
+          "description": "Open the cover and hold.",
+          "defaultDur": 0.8,
+          "params": {
+            "angle": {
+              "default": 170,
+              "desc": "degrees, 180 = flat"
+            }
+          },
+          "common": false
+        },
+        "close": {
+          "description": "Close the cover.",
+          "defaultDur": 0.6,
+          "params": {},
+          "common": false
+        },
+        "flip": {
+          "description": "Flip pages from right to left (the book must be open). Longer dur + bigger count = thumbing through.",
+          "defaultDur": 0.6,
+          "params": {
+            "count": {
+              "default": 1,
+              "desc": "integer pages"
+            }
+          },
+          "common": false
+        }
+      },
+      "demo": [
+        {
+          "verb": "pop_in",
+          "at": 0,
+          "dur": 0.4
+        },
+        {
+          "verb": "open",
+          "at": 0.9,
+          "dur": 0.8
+        },
+        {
+          "verb": "flip",
+          "at": 2.2,
+          "dur": 0.9,
+          "count": 3
+        }
+      ],
+      "variants": {
+        "hardcover": {
+          "description": "Blue hardcover with a gold title plate and a red ribbon.",
+          "colors": {
+            "cover": "#3f6fd1",
+            "pages": "#f6ecd2",
+            "ink": "#8a8399",
+            "accent": "#e9c46a",
+            "ribbon": "#d94f4f",
+            "metal": "#cfd3dc"
+          },
+          "params": {
+            "width": 0.7,
+            "length": 1,
+            "thickness": 0.16,
+            "pose": "flat",
+            "lines": true,
+            "open": 0
+          },
+          "size": {
+            "w": 0.7,
+            "h": 0.166,
+            "d": 1.18
+          },
+          "anchors": [
+            "cover_center",
+            "spine",
+            "right_page",
+            "left_page"
+          ],
+          "parts": [
+            "holder",
+            "cover_back",
+            "spine_low",
+            "pages_bottom",
+            "hinge",
+            "pages_top",
+            "cover_front",
+            "spine_up",
+            "title",
+            "ribbon",
+            "flip",
+            "flip_page"
+          ]
+        },
+        "notebook": {
+          "description": "Thin spiral-bound notebook.",
+          "colors": {
+            "cover": "#e56f5e",
+            "pages": "#fffaf0",
+            "ink": "#7aa0d6",
+            "accent": "#e9c46a",
+            "ribbon": "#d94f4f",
+            "metal": "#9aa0b0"
+          },
+          "params": {
+            "width": 0.6,
+            "length": 0.85,
+            "thickness": 0.08,
+            "pose": "flat",
+            "lines": true,
+            "open": 0
+          },
+          "size": {
+            "w": 0.647,
+            "h": 0.115,
+            "d": 0.85
+          },
+          "anchors": [
+            "cover_center",
+            "spine",
+            "right_page",
+            "left_page"
+          ],
+          "parts": [
+            "holder",
+            "cover_back",
+            "spine_low",
+            "pages_bottom",
+            "hinge",
+            "pages_top",
+            "cover_front",
+            "spine_up",
+            "flip",
+            "flip_page"
+          ]
+        },
+        "ledger": {
+          "description": "Thick leather ledger with gold corner guards.",
+          "colors": {
+            "cover": "#6b3f2a",
+            "pages": "#efe3c4",
+            "ink": "#8a8399",
+            "accent": "#d9b04a",
+            "ribbon": "#d94f4f",
+            "metal": "#cfd3dc"
+          },
+          "params": {
+            "width": 0.95,
+            "length": 1.2,
+            "thickness": 0.3,
+            "pose": "flat",
+            "lines": true,
+            "open": 0
+          },
+          "size": {
+            "w": 0.95,
+            "h": 0.312,
+            "d": 1.2
+          },
+          "anchors": [
+            "cover_center",
+            "spine",
+            "right_page",
+            "left_page"
+          ],
+          "parts": [
+            "holder",
+            "cover_back",
+            "spine_low",
+            "pages_bottom",
+            "hinge",
+            "pages_top",
+            "cover_front",
+            "spine_up",
+            "title",
+            "flip",
+            "flip_page"
+          ]
+        },
+        "diary": {
+          "description": "Small diary with a metal clasp.",
+          "colors": {
+            "cover": "#b04a7c",
+            "pages": "#f6ecd2",
+            "ink": "#8a8399",
+            "accent": "#f2d6e6",
+            "ribbon": "#d94f4f",
+            "metal": "#e0b13d"
+          },
+          "params": {
+            "width": 0.5,
+            "length": 0.7,
+            "thickness": 0.14,
+            "pose": "flat",
+            "lines": true,
+            "open": 0
+          },
+          "size": {
+            "w": 0.5,
+            "h": 0.154,
+            "d": 0.7
+          },
+          "anchors": [
+            "cover_center",
+            "spine",
+            "right_page",
+            "left_page"
+          ],
+          "parts": [
+            "holder",
+            "cover_back",
+            "spine_low",
+            "pages_bottom",
+            "hinge",
+            "pages_top",
+            "cover_front",
+            "spine_up",
+            "title",
+            "clasp",
+            "flip",
+            "flip_page"
+          ]
+        }
+      }
+    },
+    "screen": {
+      "id": "screen",
+      "name": "Screen",
+      "category": "tech",
+      "tags": [
+        "phone",
+        "laptop",
+        "computer",
+        "monitor",
+        "tv",
+        "television",
+        "screen",
+        "message",
+        "chart",
+        "notification",
+        "internet"
+      ],
+      "description": "Phones, laptops, monitors and TVs whose screens can power on, flicker and switch between built-in pictures (text, chat, charts up/down, alert, check, cross, play, loading).",
+      "colorSlots": {
+        "body": "#3a3d5c",
+        "trim": "#2a2c44",
+        "keys": "#d9deea",
+        "screenOn": "#e8f1ff",
+        "screenOff": "#16182a",
+        "text": "#3a3d5c",
+        "ui": "#b8c9e8",
+        "good": "#3fbf7f",
+        "bad": "#e0564f",
+        "warn": "#f2b632",
+        "light": "#ffffff"
+      },
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 0.42,
+          "min": 0.15,
+          "max": 4,
+          "desc": "overall width in metres (phones are built big so they read on a tall frame)"
+        },
+        "content": {
+          "type": "enum",
+          "default": "lines",
+          "options": [
+            "blank",
+            "lines",
+            "chat",
+            "bars_up",
+            "bars_down",
+            "alert",
+            "check",
+            "cross",
+            "play",
+            "loading"
+          ],
+          "desc": "picture shown when powered"
+        },
+        "powered": {
+          "type": "boolean",
+          "default": true,
+          "desc": "start switched on"
+        },
+        "lying": {
+          "type": "boolean",
+          "default": false,
+          "desc": "phone only: lie flat on a table, face up"
+        },
+        "open": {
+          "type": "number",
+          "default": 1,
+          "min": 0,
+          "max": 1,
+          "desc": "laptop only: 0 = closed, 1 = open"
+        }
+      },
+      "verbs": {
+        "pop_in": {
+          "description": "Scale up from nothing with an overshoot. The prop is hidden until the clip starts.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pop_out": {
+          "description": "Shrink to nothing and stay hidden.",
+          "defaultDur": 0.3,
+          "params": {},
+          "common": true
+        },
+        "drop_in": {
+          "description": "Fall from above and bounce to rest. Hidden until the clip starts.",
+          "defaultDur": 0.8,
+          "params": {
+            "height": {
+              "default": 2.5,
+              "desc": "start height in metres"
+            }
+          },
+          "common": true
+        },
+        "shake": {
+          "description": "Quick decaying rattle (impact, fear, rumble). Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.07,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 14,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "wobble": {
+          "description": "Slow sway that settles. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "amp": {
+              "default": 0.16,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 3,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "bounce": {
+          "description": "Hop up and down. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "height": {
+              "default": 0.3,
+              "desc": "metres"
+            },
+            "count": {
+              "default": 2,
+              "desc": "integer hops"
+            }
+          },
+          "common": true
+        },
+        "squash": {
+          "description": "Cartoon squash-and-stretch pulse. Returns to rest.",
+          "defaultDur": 0.4,
+          "params": {
+            "amount": {
+              "default": 0.22,
+              "desc": "0..0.5"
+            }
+          },
+          "common": true
+        },
+        "spin": {
+          "description": "Turn around the vertical axis by whole turns (looks identical at rest).",
+          "defaultDur": 0.8,
+          "params": {
+            "turns": {
+              "default": 1,
+              "desc": "integer turns"
+            }
+          },
+          "common": true
+        },
+        "turn": {
+          "description": "Rotate around the vertical axis and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": true
+        },
+        "slide": {
+          "description": "Move by an offset and stay there.",
+          "defaultDur": 0.8,
+          "params": {
+            "x": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "y": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "z": {
+              "default": 0,
+              "desc": "metres"
+            }
+          },
+          "common": true
+        },
+        "glow": {
+          "description": "Warm emissive glow. pulses=0 ramps up and stays; pulses>0 flashes that many times and returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "intensity": {
+              "default": 0.7,
+              "desc": "0..1"
+            },
+            "color": {
+              "default": "#ffd27a",
+              "desc": "hex"
+            },
+            "pulses": {
+              "default": 0,
+              "desc": "integer"
+            }
+          },
+          "common": true
+        },
+        "glow_off": {
+          "description": "Fade any glow back to nothing.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "power_on": {
+          "description": "Screen lights up.",
+          "defaultDur": 0.35,
+          "params": {},
+          "common": false
+        },
+        "power_off": {
+          "description": "Screen goes dark.",
+          "defaultDur": 0.25,
+          "params": {},
+          "common": false
+        },
+        "show": {
+          "description": "Switch the picture on screen.",
+          "defaultDur": 0.25,
+          "params": {
+            "content": {
+              "default": "lines",
+              "options": [
+                "blank",
+                "lines",
+                "chat",
+                "bars_up",
+                "bars_down",
+                "alert",
+                "check",
+                "cross",
+                "play",
+                "loading"
+              ],
+              "desc": "one of blank, lines, chat, bars_up, bars_down, alert, check, cross, play, loading"
+            }
+          },
+          "common": false
+        },
+        "flicker": {
+          "description": "Brief glitchy flicker. Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {},
+          "common": false
+        },
+        "type": {
+          "description": "Text rows of the \"lines\" picture type in one by one. Hidden until it starts.",
+          "defaultDur": 1.6,
+          "params": {},
+          "common": false
+        },
+        "buzz": {
+          "description": "Vibrate like an incoming call, with a brief screen flash. Returns to rest.",
+          "defaultDur": 0.8,
+          "params": {},
+          "common": false
+        },
+        "open": {
+          "description": "Laptop only: raise the lid.",
+          "defaultDur": 0.6,
+          "params": {
+            "angle": {
+              "default": 105,
+              "desc": "degrees"
+            }
+          },
+          "common": false
+        },
+        "close": {
+          "description": "Laptop only: lower the lid.",
+          "defaultDur": 0.5,
+          "params": {},
+          "common": false
+        }
+      },
+      "demo": [
+        {
+          "verb": "power_off",
+          "at": 0,
+          "dur": 0.01
+        },
+        {
+          "verb": "power_on",
+          "at": 0.3,
+          "dur": 0.4
+        },
+        {
+          "verb": "show",
+          "at": 1.2,
+          "dur": 0.3,
+          "content": "bars_down"
+        },
+        {
+          "verb": "flicker",
+          "at": 2.1,
+          "dur": 0.6
+        },
+        {
+          "verb": "show",
+          "at": 3,
+          "dur": 0.3,
+          "content": "alert"
+        }
+      ],
+      "variants": {
+        "phone": {
+          "description": "Smartphone, portrait.",
+          "colors": {
+            "body": "#3a3d5c",
+            "trim": "#2a2c44",
+            "keys": "#d9deea",
+            "screenOn": "#e8f1ff",
+            "screenOff": "#16182a",
+            "text": "#3a3d5c",
+            "ui": "#b8c9e8",
+            "good": "#3fbf7f",
+            "bad": "#e0564f",
+            "warn": "#f2b632",
+            "light": "#ffffff"
+          },
+          "params": {
+            "width": 0.42,
+            "content": "lines",
+            "powered": true,
+            "lying": false,
+            "open": 1
+          },
+          "size": {
+            "w": 0.43,
+            "h": 0.861,
+            "d": 0.065
+          },
+          "anchors": [
+            "screen",
+            "top",
+            "base"
+          ],
+          "parts": [
+            "holder",
+            "face_root",
+            "bezel",
+            "face",
+            "content",
+            "content_blank",
+            "content_lines",
+            "content_chat",
+            "content_bars_up",
+            "content_bars_down",
+            "content_alert",
+            "content_check",
+            "content_cross",
+            "content_play",
+            "content_loading",
+            "camera"
+          ]
+        },
+        "laptop": {
+          "description": "Laptop with a keyboard deck; the lid opens and closes.",
+          "colors": {
+            "body": "#9aa3b8",
+            "trim": "#4a5068",
+            "keys": "#d9deea",
+            "screenOn": "#e8f1ff",
+            "screenOff": "#1d2033",
+            "text": "#3a3d5c",
+            "ui": "#b8c9e8",
+            "good": "#3fbf7f",
+            "bad": "#e0564f",
+            "warn": "#f2b632",
+            "light": "#ffffff"
+          },
+          "params": {
+            "width": 1.1,
+            "content": "bars_up",
+            "powered": true,
+            "lying": false,
+            "open": 1
+          },
+          "size": {
+            "w": 1.1,
+            "h": 0.735,
+            "d": 0.937
+          },
+          "anchors": [
+            "screen",
+            "base",
+            "top"
+          ],
+          "parts": [
+            "deck",
+            "lid",
+            "face_root",
+            "bezel",
+            "face",
+            "content",
+            "content_blank",
+            "content_lines",
+            "content_chat",
+            "content_bars_up",
+            "content_bars_down",
+            "content_alert",
+            "content_check",
+            "content_cross",
+            "content_play",
+            "content_loading"
+          ]
+        },
+        "monitor": {
+          "description": "Desktop monitor on a stand, dark-mode colours.",
+          "colors": {
+            "body": "#2a2c44",
+            "trim": "#3a3d5c",
+            "keys": "#d9deea",
+            "screenOn": "#1b2540",
+            "screenOff": "#16182a",
+            "text": "#e8f1ff",
+            "ui": "#4a5a8c",
+            "good": "#3fbf7f",
+            "bad": "#e0564f",
+            "warn": "#f2b632",
+            "light": "#ffffff"
+          },
+          "params": {
+            "width": 0.95,
+            "content": "chat",
+            "powered": true,
+            "lying": false,
+            "open": 1
+          },
+          "size": {
+            "w": 0.95,
+            "h": 0.803,
+            "d": 0.437
+          },
+          "anchors": [
+            "screen",
+            "base",
+            "top"
+          ],
+          "parts": [
+            "stand_base",
+            "stand_neck",
+            "face_root",
+            "bezel",
+            "face",
+            "content",
+            "content_blank",
+            "content_lines",
+            "content_chat",
+            "content_bars_up",
+            "content_bars_down",
+            "content_alert",
+            "content_check",
+            "content_cross",
+            "content_play",
+            "content_loading"
+          ]
+        },
+        "tv": {
+          "description": "Wide TV on two feet.",
+          "colors": {
+            "body": "#20223a",
+            "trim": "#2a2c44",
+            "keys": "#d9deea",
+            "screenOn": "#243a6b",
+            "screenOff": "#16182a",
+            "text": "#ffffff",
+            "ui": "#4d6fb5",
+            "good": "#3fbf7f",
+            "bad": "#e0564f",
+            "warn": "#f2b632",
+            "light": "#ffffff"
+          },
+          "params": {
+            "width": 1.7,
+            "content": "play",
+            "powered": true,
+            "lying": false,
+            "open": 1
+          },
+          "size": {
+            "w": 1.7,
+            "h": 1.049,
+            "d": 0.22
+          },
+          "anchors": [
+            "screen",
+            "base",
+            "top"
+          ],
+          "parts": [
+            "foot_l",
+            "foot_r",
+            "face_root",
+            "bezel",
+            "face",
+            "content",
+            "content_blank",
+            "content_lines",
+            "content_chat",
+            "content_bars_up",
+            "content_bars_down",
+            "content_alert",
+            "content_check",
+            "content_cross",
+            "content_play",
+            "content_loading"
+          ]
+        }
+      }
+    },
+    "table": {
+      "id": "table",
+      "name": "Table",
+      "category": "furniture",
+      "tags": [
+        "table",
+        "desk",
+        "counter",
+        "workbench",
+        "dining",
+        "office",
+        "shop",
+        "drawer",
+        "kitchen",
+        "meeting"
+      ],
+      "description": "Tables you put other things on: dining table, desk with two working drawers, shop counter, round table and workbench with a vise.",
+      "colorSlots": {
+        "top": "#b9824f",
+        "legs": "#8a5a35",
+        "panel": "#9a6a3f",
+        "drawer": "#c18a55",
+        "metal": "#d9b04a"
+      },
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 1.6,
+          "min": 0.4,
+          "max": 4,
+          "desc": "metres left to right (diameter for the round table)"
+        },
+        "depth": {
+          "type": "number",
+          "default": 0.9,
+          "min": 0.3,
+          "max": 2.5,
+          "desc": "metres front to back (ignored by the round table)"
+        },
+        "height": {
+          "type": "number",
+          "default": 0.75,
+          "min": 0.3,
+          "max": 1.3,
+          "desc": "height of the table top in metres"
+        }
+      },
+      "verbs": {
+        "pop_in": {
+          "description": "Scale up from nothing with an overshoot. The prop is hidden until the clip starts.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pop_out": {
+          "description": "Shrink to nothing and stay hidden.",
+          "defaultDur": 0.3,
+          "params": {},
+          "common": true
+        },
+        "drop_in": {
+          "description": "Fall from above and bounce to rest. Hidden until the clip starts.",
+          "defaultDur": 0.8,
+          "params": {
+            "height": {
+              "default": 2.5,
+              "desc": "start height in metres"
+            }
+          },
+          "common": true
+        },
+        "shake": {
+          "description": "Quick decaying rattle (impact, fear, rumble). Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.07,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 14,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "wobble": {
+          "description": "Slow sway that settles. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "amp": {
+              "default": 0.16,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 3,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "bounce": {
+          "description": "Hop up and down. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "height": {
+              "default": 0.3,
+              "desc": "metres"
+            },
+            "count": {
+              "default": 2,
+              "desc": "integer hops"
+            }
+          },
+          "common": true
+        },
+        "squash": {
+          "description": "Cartoon squash-and-stretch pulse. Returns to rest.",
+          "defaultDur": 0.4,
+          "params": {
+            "amount": {
+              "default": 0.22,
+              "desc": "0..0.5"
+            }
+          },
+          "common": true
+        },
+        "spin": {
+          "description": "Turn around the vertical axis by whole turns (looks identical at rest).",
+          "defaultDur": 0.8,
+          "params": {
+            "turns": {
+              "default": 1,
+              "desc": "integer turns"
+            }
+          },
+          "common": true
+        },
+        "turn": {
+          "description": "Rotate around the vertical axis and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": true
+        },
+        "slide": {
+          "description": "Move by an offset and stay there.",
+          "defaultDur": 0.8,
+          "params": {
+            "x": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "y": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "z": {
+              "default": 0,
+              "desc": "metres"
+            }
+          },
+          "common": true
+        },
+        "glow": {
+          "description": "Warm emissive glow. pulses=0 ramps up and stays; pulses>0 flashes that many times and returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "intensity": {
+              "default": 0.7,
+              "desc": "0..1"
+            },
+            "color": {
+              "default": "#ffd27a",
+              "desc": "hex"
+            },
+            "pulses": {
+              "default": 0,
+              "desc": "integer"
+            }
+          },
+          "common": true
+        },
+        "glow_off": {
+          "description": "Fade any glow back to nothing.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "open_drawer": {
+          "description": "Slide a drawer out (desk only; other tables ignore it).",
+          "defaultDur": 0.5,
+          "params": {
+            "which": {
+              "default": 0,
+              "options": [
+                0,
+                1
+              ],
+              "desc": "0 = top drawer, 1 = lower drawer"
+            },
+            "dist": {
+              "default": 0.32,
+              "desc": "metres"
+            }
+          },
+          "common": false
+        },
+        "close_drawer": {
+          "description": "Push a drawer back in.",
+          "defaultDur": 0.4,
+          "params": {
+            "which": {
+              "default": 0,
+              "options": [
+                0,
+                1
+              ],
+              "desc": "0 or 1"
+            }
+          },
+          "common": false
+        }
+      },
+      "demo": [
+        {
+          "verb": "pop_in",
+          "at": 0,
+          "dur": 0.4
+        },
+        {
+          "verb": "open_drawer",
+          "at": 1,
+          "dur": 0.5,
+          "which": 0
+        },
+        {
+          "verb": "open_drawer",
+          "at": 1.8,
+          "dur": 0.5,
+          "which": 1
+        },
+        {
+          "verb": "close_drawer",
+          "at": 3,
+          "dur": 0.4,
+          "which": 0
+        }
+      ],
+      "variants": {
+        "dining": {
+          "description": "Four-legged wooden dining table with an apron.",
+          "colors": {
+            "top": "#b9824f",
+            "legs": "#8a5a35",
+            "panel": "#9a6a3f",
+            "drawer": "#c18a55",
+            "metal": "#d9b04a"
+          },
+          "params": {
+            "width": 1.6,
+            "depth": 0.9,
+            "height": 0.75
+          },
+          "size": {
+            "w": 1.6,
+            "h": 0.75,
+            "d": 0.9
+          },
+          "anchors": [
+            "top_center",
+            "front",
+            "seat_spot"
+          ],
+          "parts": [
+            "top"
+          ]
+        },
+        "desk": {
+          "description": "Office desk: side panel, drawer pedestal with two drawers that slide out.",
+          "colors": {
+            "top": "#c9a36b",
+            "legs": "#6b4a2e",
+            "panel": "#6b4a2e",
+            "drawer": "#8a5a35",
+            "metal": "#d9b04a"
+          },
+          "params": {
+            "width": 1.4,
+            "depth": 0.7,
+            "height": 0.75
+          },
+          "size": {
+            "w": 1.4,
+            "h": 0.75,
+            "d": 0.734
+          },
+          "anchors": [
+            "top_center",
+            "front",
+            "seat_spot"
+          ],
+          "parts": [
+            "top",
+            "pedestal",
+            "drawer_0",
+            "drawer_1"
+          ]
+        },
+        "counter": {
+          "description": "Shop counter with an overhanging top and a panelled front.",
+          "colors": {
+            "top": "#e8d8b8",
+            "legs": "#4a4e5c",
+            "panel": "#6d7384",
+            "drawer": "#565b6b",
+            "metal": "#d9b04a"
+          },
+          "params": {
+            "width": 2.2,
+            "depth": 0.7,
+            "height": 1
+          },
+          "size": {
+            "w": 2.26,
+            "h": 1,
+            "d": 0.82
+          },
+          "anchors": [
+            "top_center",
+            "front",
+            "seat_spot"
+          ],
+          "parts": [
+            "top",
+            "front"
+          ]
+        },
+        "round": {
+          "description": "Round pedestal table.",
+          "colors": {
+            "top": "#e8d8b8",
+            "legs": "#3a3d5c",
+            "panel": "#3a3d5c",
+            "drawer": "#c18a55",
+            "metal": "#d9b04a"
+          },
+          "params": {
+            "width": 1.1,
+            "depth": 1.1,
+            "height": 0.72
+          },
+          "size": {
+            "w": 1.1,
+            "h": 0.72,
+            "d": 1.1
+          },
+          "anchors": [
+            "top_center",
+            "front",
+            "seat_spot"
+          ],
+          "parts": [
+            "top"
+          ]
+        },
+        "workbench": {
+          "description": "Heavy workbench with a lower shelf and a vise.",
+          "colors": {
+            "top": "#a98558",
+            "legs": "#5a3d28",
+            "panel": "#6e4a2e",
+            "drawer": "#c18a55",
+            "metal": "#8a93a8"
+          },
+          "params": {
+            "width": 1.8,
+            "depth": 0.7,
+            "height": 0.9
+          },
+          "size": {
+            "w": 1.8,
+            "h": 1.03,
+            "d": 0.87
+          },
+          "anchors": [
+            "top_center",
+            "front",
+            "seat_spot"
+          ],
+          "parts": [
+            "top",
+            "shelf",
+            "vise"
+          ]
+        }
+      }
+    },
+    "chair": {
+      "id": "chair",
+      "name": "Chair",
+      "category": "furniture",
+      "tags": [
+        "chair",
+        "stool",
+        "armchair",
+        "office",
+        "bench",
+        "seat",
+        "sit",
+        "throne",
+        "furniture"
+      ],
+      "description": "Seating: dining chair, stool, armchair, swivel office chair and bench. Can be pulled out, tipped over and (office chair) swivelled.",
+      "colorSlots": {
+        "frame": "#6b4a2e",
+        "seat": "#a8703f",
+        "back": "#a8703f",
+        "cushion": "#c8553d",
+        "metal": "#9aa0b0"
+      },
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 0.46,
+          "min": 0.25,
+          "max": 2.5,
+          "desc": "metres left to right"
+        },
+        "depth": {
+          "type": "number",
+          "default": 0.46,
+          "min": 0.25,
+          "max": 1.2,
+          "desc": "metres front to back"
+        },
+        "seat": {
+          "type": "number",
+          "default": 0.46,
+          "min": 0.2,
+          "max": 0.9,
+          "desc": "seat height in metres"
+        }
+      },
+      "verbs": {
+        "pop_in": {
+          "description": "Scale up from nothing with an overshoot. The prop is hidden until the clip starts.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pop_out": {
+          "description": "Shrink to nothing and stay hidden.",
+          "defaultDur": 0.3,
+          "params": {},
+          "common": true
+        },
+        "drop_in": {
+          "description": "Fall from above and bounce to rest. Hidden until the clip starts.",
+          "defaultDur": 0.8,
+          "params": {
+            "height": {
+              "default": 2.5,
+              "desc": "start height in metres"
+            }
+          },
+          "common": true
+        },
+        "shake": {
+          "description": "Quick decaying rattle (impact, fear, rumble). Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.07,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 14,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "wobble": {
+          "description": "Slow sway that settles. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "amp": {
+              "default": 0.16,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 3,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "bounce": {
+          "description": "Hop up and down. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "height": {
+              "default": 0.3,
+              "desc": "metres"
+            },
+            "count": {
+              "default": 2,
+              "desc": "integer hops"
+            }
+          },
+          "common": true
+        },
+        "squash": {
+          "description": "Cartoon squash-and-stretch pulse. Returns to rest.",
+          "defaultDur": 0.4,
+          "params": {
+            "amount": {
+              "default": 0.22,
+              "desc": "0..0.5"
+            }
+          },
+          "common": true
+        },
+        "spin": {
+          "description": "Turn around the vertical axis by whole turns (looks identical at rest).",
+          "defaultDur": 0.8,
+          "params": {
+            "turns": {
+              "default": 1,
+              "desc": "integer turns"
+            }
+          },
+          "common": true
+        },
+        "turn": {
+          "description": "Rotate around the vertical axis and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": true
+        },
+        "slide": {
+          "description": "Move by an offset and stay there.",
+          "defaultDur": 0.8,
+          "params": {
+            "x": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "y": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "z": {
+              "default": 0,
+              "desc": "metres"
+            }
+          },
+          "common": true
+        },
+        "glow": {
+          "description": "Warm emissive glow. pulses=0 ramps up and stays; pulses>0 flashes that many times and returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "intensity": {
+              "default": 0.7,
+              "desc": "0..1"
+            },
+            "color": {
+              "default": "#ffd27a",
+              "desc": "hex"
+            },
+            "pulses": {
+              "default": 0,
+              "desc": "integer"
+            }
+          },
+          "common": true
+        },
+        "glow_off": {
+          "description": "Fade any glow back to nothing.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pull_out": {
+          "description": "Slide the chair backwards (away from its front). A negative dist pushes it in.",
+          "defaultDur": 0.5,
+          "params": {
+            "dist": {
+              "default": 0.45,
+              "desc": "metres"
+            }
+          },
+          "common": false
+        },
+        "tip_over": {
+          "description": "Fall over backwards onto its back and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": false
+        },
+        "swivel": {
+          "description": "Seat turns around (office chair only; others ignore it).",
+          "defaultDur": 0.7,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": false
+        }
+      },
+      "demo": [
+        {
+          "verb": "pop_in",
+          "at": 0,
+          "dur": 0.4
+        },
+        {
+          "verb": "pull_out",
+          "at": 0.9,
+          "dur": 0.5
+        },
+        {
+          "verb": "swivel",
+          "at": 1.8,
+          "dur": 0.7,
+          "deg": 120
+        },
+        {
+          "verb": "tip_over",
+          "at": 3,
+          "dur": 0.6
+        }
+      ],
+      "variants": {
+        "chair": {
+          "description": "Wooden dining chair with a slatted back.",
+          "colors": {
+            "frame": "#6b4a2e",
+            "seat": "#a8703f",
+            "back": "#a8703f",
+            "cushion": "#c8553d",
+            "metal": "#9aa0b0"
+          },
+          "params": {
+            "width": 0.46,
+            "depth": 0.46,
+            "seat": 0.46
+          },
+          "size": {
+            "w": 0.46,
+            "h": 1,
+            "d": 0.46
+          },
+          "anchors": [
+            "seat_top",
+            "back_top",
+            "front"
+          ],
+          "parts": [
+            "seat"
+          ]
+        },
+        "stool": {
+          "description": "Round bar stool with a foot ring.",
+          "colors": {
+            "frame": "#3a3d5c",
+            "seat": "#c8553d",
+            "back": "#a8703f",
+            "cushion": "#c8553d",
+            "metal": "#9aa0b0"
+          },
+          "params": {
+            "width": 0.38,
+            "depth": 0.38,
+            "seat": 0.68
+          },
+          "size": {
+            "w": 0.38,
+            "h": 0.74,
+            "d": 0.38
+          },
+          "anchors": [
+            "seat_top",
+            "back_top",
+            "front"
+          ],
+          "parts": [
+            "seat"
+          ]
+        },
+        "armchair": {
+          "description": "Big upholstered armchair.",
+          "colors": {
+            "frame": "#5a3d28",
+            "seat": "#8a3b4a",
+            "back": "#8a3b4a",
+            "cushion": "#b04a5e",
+            "metal": "#9aa0b0"
+          },
+          "params": {
+            "width": 0.82,
+            "depth": 0.8,
+            "seat": 0.42
+          },
+          "size": {
+            "w": 0.82,
+            "h": 0.97,
+            "d": 0.8
+          },
+          "anchors": [
+            "seat_top",
+            "back_top",
+            "front"
+          ],
+          "parts": [
+            "base",
+            "cushion",
+            "backrest"
+          ]
+        },
+        "office": {
+          "description": "Swivel office chair on a five-star base with wheels.",
+          "colors": {
+            "frame": "#2a2c44",
+            "seat": "#3a3d5c",
+            "back": "#3a3d5c",
+            "cushion": "#4a5a8c",
+            "metal": "#9aa0b0"
+          },
+          "params": {
+            "width": 0.56,
+            "depth": 0.56,
+            "seat": 0.5
+          },
+          "size": {
+            "w": 0.626,
+            "h": 1.05,
+            "d": 0.658
+          },
+          "anchors": [
+            "seat_top",
+            "back_top",
+            "front"
+          ],
+          "parts": [
+            "arm_0",
+            "arm_1",
+            "arm_2",
+            "arm_3",
+            "arm_4",
+            "swivel",
+            "seat",
+            "backrest"
+          ]
+        },
+        "bench": {
+          "description": "Park bench with slatted seat and back.",
+          "colors": {
+            "frame": "#3a3d5c",
+            "seat": "#b9824f",
+            "back": "#b9824f",
+            "cushion": "#c8553d",
+            "metal": "#6d7384"
+          },
+          "params": {
+            "width": 1.5,
+            "depth": 0.5,
+            "seat": 0.45
+          },
+          "size": {
+            "w": 1.5,
+            "h": 0.92,
+            "d": 0.5
+          },
+          "anchors": [
+            "seat_top",
+            "back_top",
+            "front"
+          ],
+          "parts": []
+        }
+      }
+    },
+    "money": {
+      "id": "money",
+      "name": "Money",
+      "category": "valuables",
+      "tags": [
+        "money",
+        "coins",
+        "cash",
+        "banknotes",
+        "gold",
+        "bars",
+        "bag",
+        "savings",
+        "rich",
+        "lottery",
+        "treasure"
+      ],
+      "description": "Wealth you can grow on screen: coin stacks, banknote bundles, a money sack that fills up and a pyramid of gold bars. `grow` drops items in one by one.",
+      "colorSlots": {
+        "gold": "#f2c94c",
+        "gold_dark": "#d9a82b",
+        "note": "#7ac28a",
+        "note_dark": "#4f9a5c",
+        "band": "#f6ecd2",
+        "bag": "#c9a36b",
+        "tie": "#6e4a2e"
+      },
+      "params": {
+        "count": {
+          "type": "number",
+          "default": 14,
+          "min": 0,
+          "max": 30,
+          "desc": "how many items are showing (coins 30 max, notes 20, bars 10, bag fullness 0-20)"
+        }
+      },
+      "verbs": {
+        "pop_in": {
+          "description": "Scale up from nothing with an overshoot. The prop is hidden until the clip starts.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pop_out": {
+          "description": "Shrink to nothing and stay hidden.",
+          "defaultDur": 0.3,
+          "params": {},
+          "common": true
+        },
+        "drop_in": {
+          "description": "Fall from above and bounce to rest. Hidden until the clip starts.",
+          "defaultDur": 0.8,
+          "params": {
+            "height": {
+              "default": 2.5,
+              "desc": "start height in metres"
+            }
+          },
+          "common": true
+        },
+        "shake": {
+          "description": "Quick decaying rattle (impact, fear, rumble). Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.07,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 14,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "wobble": {
+          "description": "Slow sway that settles. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "amp": {
+              "default": 0.16,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 3,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "bounce": {
+          "description": "Hop up and down. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "height": {
+              "default": 0.3,
+              "desc": "metres"
+            },
+            "count": {
+              "default": 2,
+              "desc": "integer hops"
+            }
+          },
+          "common": true
+        },
+        "squash": {
+          "description": "Cartoon squash-and-stretch pulse. Returns to rest.",
+          "defaultDur": 0.4,
+          "params": {
+            "amount": {
+              "default": 0.22,
+              "desc": "0..0.5"
+            }
+          },
+          "common": true
+        },
+        "spin": {
+          "description": "Turn around the vertical axis by whole turns (looks identical at rest).",
+          "defaultDur": 0.8,
+          "params": {
+            "turns": {
+              "default": 1,
+              "desc": "integer turns"
+            }
+          },
+          "common": true
+        },
+        "turn": {
+          "description": "Rotate around the vertical axis and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": true
+        },
+        "slide": {
+          "description": "Move by an offset and stay there.",
+          "defaultDur": 0.8,
+          "params": {
+            "x": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "y": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "z": {
+              "default": 0,
+              "desc": "metres"
+            }
+          },
+          "common": true
+        },
+        "glow": {
+          "description": "Warm emissive glow. pulses=0 ramps up and stays; pulses>0 flashes that many times and returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "intensity": {
+              "default": 0.7,
+              "desc": "0..1"
+            },
+            "color": {
+              "default": "#ffd27a",
+              "desc": "hex"
+            },
+            "pulses": {
+              "default": 0,
+              "desc": "integer"
+            }
+          },
+          "common": true
+        },
+        "glow_off": {
+          "description": "Fade any glow back to nothing.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "grow": {
+          "description": "Items pop in (or out) one by one until `to` are showing. Use a smaller `to` to spend money.",
+          "defaultDur": 1.2,
+          "params": {
+            "to": {
+              "default": 20,
+              "desc": "item count to end on"
+            }
+          },
+          "common": false
+        }
+      },
+      "demo": [
+        {
+          "verb": "grow",
+          "at": 0,
+          "dur": 0.01,
+          "to": 0
+        },
+        {
+          "verb": "grow",
+          "at": 0.3,
+          "dur": 1.6,
+          "to": 30
+        },
+        {
+          "verb": "bounce",
+          "at": 2.4,
+          "dur": 0.6
+        },
+        {
+          "verb": "grow",
+          "at": 3.2,
+          "dur": 0.8,
+          "to": 8
+        }
+      ],
+      "variants": {
+        "coins": {
+          "description": "Three stacks of gold coins.",
+          "colors": {
+            "gold": "#f2c94c",
+            "gold_dark": "#d9a82b",
+            "note": "#7ac28a",
+            "note_dark": "#4f9a5c",
+            "band": "#f6ecd2",
+            "bag": "#c9a36b",
+            "tie": "#6e4a2e"
+          },
+          "params": {
+            "count": 14
+          },
+          "size": {
+            "w": 0.85,
+            "h": 0.805,
+            "d": 0.459
+          },
+          "anchors": [
+            "top",
+            "front",
+            "base"
+          ],
+          "parts": [
+            "item_0",
+            "item_1",
+            "item_2",
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_6",
+            "item_7",
+            "item_8",
+            "item_9",
+            "item_10",
+            "item_11",
+            "item_12",
+            "item_13",
+            "item_14",
+            "item_15",
+            "item_16",
+            "item_17",
+            "item_18",
+            "item_19",
+            "item_20",
+            "item_21",
+            "item_22",
+            "item_23",
+            "item_24",
+            "item_25",
+            "item_26",
+            "item_27",
+            "item_28",
+            "item_29"
+          ]
+        },
+        "notes": {
+          "description": "Two piles of banded banknote bundles.",
+          "colors": {
+            "gold": "#f2c94c",
+            "gold_dark": "#d9a82b",
+            "note": "#7ac28a",
+            "note_dark": "#4f9a5c",
+            "band": "#f6ecd2",
+            "bag": "#c9a36b",
+            "tie": "#6e4a2e"
+          },
+          "params": {
+            "count": 10
+          },
+          "size": {
+            "w": 1.181,
+            "h": 0.843,
+            "d": 0.299
+          },
+          "anchors": [
+            "top",
+            "front",
+            "base"
+          ],
+          "parts": [
+            "item_0",
+            "item_1",
+            "item_2",
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_6",
+            "item_7",
+            "item_8",
+            "item_9",
+            "item_10",
+            "item_11",
+            "item_12",
+            "item_13",
+            "item_14",
+            "item_15",
+            "item_16",
+            "item_17",
+            "item_18",
+            "item_19"
+          ]
+        },
+        "bag": {
+          "description": "A money sack that swells as `count` rises.",
+          "colors": {
+            "gold": "#f2c94c",
+            "gold_dark": "#d9a82b",
+            "note": "#7ac28a",
+            "note_dark": "#4f9a5c",
+            "band": "#f6ecd2",
+            "bag": "#c9a36b",
+            "tie": "#6e4a2e"
+          },
+          "params": {
+            "count": 14
+          },
+          "size": {
+            "w": 0.813,
+            "h": 0.778,
+            "d": 0.82
+          },
+          "anchors": [
+            "top",
+            "front",
+            "base"
+          ],
+          "parts": [
+            "bag",
+            "sack"
+          ]
+        },
+        "bars": {
+          "description": "Pyramid of gold bars (up to 10).",
+          "colors": {
+            "gold": "#f5d04e",
+            "gold_dark": "#c9971f",
+            "note": "#7ac28a",
+            "note_dark": "#4f9a5c",
+            "band": "#f6ecd2",
+            "bag": "#c9a36b",
+            "tie": "#6e4a2e"
+          },
+          "params": {
+            "count": 10
+          },
+          "size": {
+            "w": 1.469,
+            "h": 0.418,
+            "d": 0.18
+          },
+          "anchors": [
+            "top",
+            "front",
+            "base"
+          ],
+          "parts": [
+            "item_0",
+            "item_1",
+            "item_2",
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_6",
+            "item_7",
+            "item_8",
+            "item_9"
+          ]
+        }
+      }
+    },
+    "window": {
+      "id": "window",
+      "name": "Window",
+      "category": "architecture",
+      "tags": [
+        "window",
+        "glass",
+        "sash",
+        "porthole",
+        "shutters",
+        "night",
+        "light",
+        "broken",
+        "house",
+        "ship"
+      ],
+      "description": "Windows that open, light up warm at night and crack: sash (slides up), casement (swings), porthole, sliding and shuttered. Origin is the bottom of the frame; set its height yourself.",
+      "colorSlots": {
+        "frame": "#e8e0d0",
+        "sash": "#f6f1e6",
+        "glass": "#bfe6f5",
+        "lit": "#ffd98a",
+        "crack": "#2a1d2e",
+        "wall": "#e9d3ad",
+        "wood": "#8a5a35",
+        "slat": "#6e4a2e",
+        "metal": "#9aa0b0"
+      },
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 1,
+          "min": 0.4,
+          "max": 3,
+          "desc": "opening width in metres (diameter for the porthole)"
+        },
+        "height": {
+          "type": "number",
+          "default": 1.4,
+          "min": 0.4,
+          "max": 3,
+          "desc": "opening height in metres (ignored by the porthole)"
+        },
+        "lit": {
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "desc": "start lit from inside, 0 = daylight, 1 = warm night glow"
+        },
+        "wall": {
+          "type": "boolean",
+          "default": false,
+          "desc": "add a wall slab around the window"
+        },
+        "wallWidth": {
+          "type": "number",
+          "default": 3,
+          "min": 1.5,
+          "max": 10,
+          "desc": "wall slab width in metres"
+        }
+      },
+      "verbs": {
+        "pop_in": {
+          "description": "Scale up from nothing with an overshoot. The prop is hidden until the clip starts.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pop_out": {
+          "description": "Shrink to nothing and stay hidden.",
+          "defaultDur": 0.3,
+          "params": {},
+          "common": true
+        },
+        "drop_in": {
+          "description": "Fall from above and bounce to rest. Hidden until the clip starts.",
+          "defaultDur": 0.8,
+          "params": {
+            "height": {
+              "default": 2.5,
+              "desc": "start height in metres"
+            }
+          },
+          "common": true
+        },
+        "shake": {
+          "description": "Quick decaying rattle (impact, fear, rumble). Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.07,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 14,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "wobble": {
+          "description": "Slow sway that settles. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "amp": {
+              "default": 0.16,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 3,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "bounce": {
+          "description": "Hop up and down. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "height": {
+              "default": 0.3,
+              "desc": "metres"
+            },
+            "count": {
+              "default": 2,
+              "desc": "integer hops"
+            }
+          },
+          "common": true
+        },
+        "squash": {
+          "description": "Cartoon squash-and-stretch pulse. Returns to rest.",
+          "defaultDur": 0.4,
+          "params": {
+            "amount": {
+              "default": 0.22,
+              "desc": "0..0.5"
+            }
+          },
+          "common": true
+        },
+        "spin": {
+          "description": "Turn around the vertical axis by whole turns (looks identical at rest).",
+          "defaultDur": 0.8,
+          "params": {
+            "turns": {
+              "default": 1,
+              "desc": "integer turns"
+            }
+          },
+          "common": true
+        },
+        "turn": {
+          "description": "Rotate around the vertical axis and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": true
+        },
+        "slide": {
+          "description": "Move by an offset and stay there.",
+          "defaultDur": 0.8,
+          "params": {
+            "x": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "y": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "z": {
+              "default": 0,
+              "desc": "metres"
+            }
+          },
+          "common": true
+        },
+        "glow": {
+          "description": "Warm emissive glow. pulses=0 ramps up and stays; pulses>0 flashes that many times and returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "intensity": {
+              "default": 0.7,
+              "desc": "0..1"
+            },
+            "color": {
+              "default": "#ffd27a",
+              "desc": "hex"
+            },
+            "pulses": {
+              "default": 0,
+              "desc": "integer"
+            }
+          },
+          "common": true
+        },
+        "glow_off": {
+          "description": "Fade any glow back to nothing.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "open": {
+          "description": "Open the window (slides, swings or opens the shutters, depending on variant).",
+          "defaultDur": 0.7,
+          "params": {
+            "amount": {
+              "default": 1,
+              "desc": "0..1"
+            }
+          },
+          "common": false
+        },
+        "close": {
+          "description": "Close it.",
+          "defaultDur": 0.5,
+          "params": {},
+          "common": false
+        },
+        "crack": {
+          "description": "A star-shaped crack spreads across the glass and stays.",
+          "defaultDur": 0.6,
+          "params": {},
+          "common": false
+        },
+        "lights_on": {
+          "description": "Glass glows warm yellow, as if the room behind is lit.",
+          "defaultDur": 0.5,
+          "params": {},
+          "common": false
+        },
+        "lights_off": {
+          "description": "Back to daylight glass.",
+          "defaultDur": 0.5,
+          "params": {},
+          "common": false
+        }
+      },
+      "demo": [
+        {
+          "verb": "lights_on",
+          "at": 0.2,
+          "dur": 0.5
+        },
+        {
+          "verb": "open",
+          "at": 1.2,
+          "dur": 0.7
+        },
+        {
+          "verb": "close",
+          "at": 2.6,
+          "dur": 0.4
+        },
+        {
+          "verb": "crack",
+          "at": 3.2,
+          "dur": 0.6
+        }
+      ],
+      "variants": {
+        "sash": {
+          "description": "Two-pane sash window; the lower sash slides up.",
+          "colors": {
+            "frame": "#e8e0d0",
+            "sash": "#f6f1e6",
+            "glass": "#bfe6f5",
+            "lit": "#ffd98a",
+            "crack": "#2a1d2e",
+            "wall": "#e9d3ad",
+            "wood": "#8a5a35",
+            "slat": "#6e4a2e",
+            "metal": "#9aa0b0"
+          },
+          "params": {
+            "width": 1,
+            "height": 1.4,
+            "lit": 0,
+            "wall": false,
+            "wallWidth": 3
+          },
+          "size": {
+            "w": 1.14,
+            "h": 1.54,
+            "d": 0.15
+          },
+          "anchors": [
+            "center",
+            "sill",
+            "front"
+          ],
+          "parts": [
+            "root",
+            "frame",
+            "sash_low",
+            "crack"
+          ]
+        },
+        "casement": {
+          "description": "Two glass leaves that swing outward.",
+          "colors": {
+            "frame": "#6b8fb0",
+            "sash": "#8fb0cc",
+            "glass": "#bfe6f5",
+            "lit": "#ffd98a",
+            "crack": "#2a1d2e",
+            "wall": "#e9d3ad",
+            "wood": "#8a5a35",
+            "slat": "#6e4a2e",
+            "metal": "#9aa0b0"
+          },
+          "params": {
+            "width": 1.2,
+            "height": 1.2,
+            "lit": 0,
+            "wall": false,
+            "wallWidth": 3
+          },
+          "size": {
+            "w": 1.34,
+            "h": 1.34,
+            "d": 0.155
+          },
+          "anchors": [
+            "center",
+            "sill",
+            "front"
+          ],
+          "parts": [
+            "root",
+            "frame",
+            "leaf_l",
+            "leaf_r",
+            "crack"
+          ]
+        },
+        "round": {
+          "description": "Brass porthole with bolts; the glass swings open on a hinge.",
+          "colors": {
+            "frame": "#8a6a3a",
+            "sash": "#f6f1e6",
+            "glass": "#bfe6f5",
+            "lit": "#ffd98a",
+            "crack": "#2a1d2e",
+            "wall": "#e9d3ad",
+            "wood": "#8a5a35",
+            "slat": "#6e4a2e",
+            "metal": "#c9a45a"
+          },
+          "params": {
+            "width": 0.7,
+            "height": 1.4,
+            "lit": 0,
+            "wall": false,
+            "wallWidth": 3
+          },
+          "size": {
+            "w": 0.84,
+            "h": 0.84,
+            "d": 0.16
+          },
+          "anchors": [
+            "center",
+            "sill",
+            "front"
+          ],
+          "parts": [
+            "root",
+            "frame",
+            "sash",
+            "crack"
+          ]
+        },
+        "sliding": {
+          "description": "Wide sliding window; the right pane slides over the left.",
+          "colors": {
+            "frame": "#3d4a63",
+            "sash": "#59678a",
+            "glass": "#bfe6f5",
+            "lit": "#ffd98a",
+            "crack": "#2a1d2e",
+            "wall": "#e9d3ad",
+            "wood": "#8a5a35",
+            "slat": "#6e4a2e",
+            "metal": "#9aa0b0"
+          },
+          "params": {
+            "width": 1.8,
+            "height": 1.1,
+            "lit": 0,
+            "wall": false,
+            "wallWidth": 3
+          },
+          "size": {
+            "w": 1.94,
+            "h": 1.24,
+            "d": 0.14
+          },
+          "anchors": [
+            "center",
+            "sill",
+            "front"
+          ],
+          "parts": [
+            "root",
+            "frame",
+            "slider",
+            "crack"
+          ]
+        },
+        "shutters": {
+          "description": "Fixed glass behind two blue wooden shutters that open.",
+          "colors": {
+            "frame": "#e8e0d0",
+            "sash": "#f6f1e6",
+            "glass": "#bfe6f5",
+            "lit": "#ffd98a",
+            "crack": "#2a1d2e",
+            "wall": "#e9d3ad",
+            "wood": "#4f79a8",
+            "slat": "#3b5f88",
+            "metal": "#9aa0b0"
+          },
+          "params": {
+            "width": 1,
+            "height": 1.3,
+            "lit": 0,
+            "wall": false,
+            "wallWidth": 3
+          },
+          "size": {
+            "w": 1.14,
+            "h": 1.44,
+            "d": 0.185
+          },
+          "anchors": [
+            "center",
+            "sill",
+            "front"
+          ],
+          "parts": [
+            "root",
+            "frame",
+            "shutter_l",
+            "shutter_r",
+            "crack"
+          ]
+        }
+      }
+    },
+    "bed": {
+      "id": "bed",
+      "name": "Bed",
+      "category": "furniture",
+      "tags": [
+        "bed",
+        "sleep",
+        "bedroom",
+        "hospital",
+        "crib",
+        "bunk",
+        "prison",
+        "blanket",
+        "pillow",
+        "night"
+      ],
+      "description": "Beds seen from the side: single, double, hospital bed, baby crib and bunk bed. The blanket can be pulled up over the sleeper or thrown back.",
+      "colorSlots": {
+        "frame": "#8a5a35",
+        "mattress": "#f0ead8",
+        "blanket": "#4f79a8",
+        "pillow": "#ffffff",
+        "metal": "#cfd3dc"
+      },
+      "params": {
+        "length": {
+          "type": "number",
+          "default": 2,
+          "min": 0.8,
+          "max": 3,
+          "desc": "metres head to foot (x axis)"
+        },
+        "width": {
+          "type": "number",
+          "default": 1,
+          "min": 0.5,
+          "max": 2.2,
+          "desc": "metres side to side (z axis)"
+        },
+        "covered": {
+          "type": "number",
+          "default": 0.7,
+          "min": 0,
+          "max": 1,
+          "desc": "how far the blanket covers the bed: 0 = folded at the foot, 1 = pulled up to the pillow"
+        }
+      },
+      "verbs": {
+        "pop_in": {
+          "description": "Scale up from nothing with an overshoot. The prop is hidden until the clip starts.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pop_out": {
+          "description": "Shrink to nothing and stay hidden.",
+          "defaultDur": 0.3,
+          "params": {},
+          "common": true
+        },
+        "drop_in": {
+          "description": "Fall from above and bounce to rest. Hidden until the clip starts.",
+          "defaultDur": 0.8,
+          "params": {
+            "height": {
+              "default": 2.5,
+              "desc": "start height in metres"
+            }
+          },
+          "common": true
+        },
+        "shake": {
+          "description": "Quick decaying rattle (impact, fear, rumble). Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.07,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 14,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "wobble": {
+          "description": "Slow sway that settles. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "amp": {
+              "default": 0.16,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 3,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "bounce": {
+          "description": "Hop up and down. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "height": {
+              "default": 0.3,
+              "desc": "metres"
+            },
+            "count": {
+              "default": 2,
+              "desc": "integer hops"
+            }
+          },
+          "common": true
+        },
+        "squash": {
+          "description": "Cartoon squash-and-stretch pulse. Returns to rest.",
+          "defaultDur": 0.4,
+          "params": {
+            "amount": {
+              "default": 0.22,
+              "desc": "0..0.5"
+            }
+          },
+          "common": true
+        },
+        "spin": {
+          "description": "Turn around the vertical axis by whole turns (looks identical at rest).",
+          "defaultDur": 0.8,
+          "params": {
+            "turns": {
+              "default": 1,
+              "desc": "integer turns"
+            }
+          },
+          "common": true
+        },
+        "turn": {
+          "description": "Rotate around the vertical axis and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": true
+        },
+        "slide": {
+          "description": "Move by an offset and stay there.",
+          "defaultDur": 0.8,
+          "params": {
+            "x": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "y": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "z": {
+              "default": 0,
+              "desc": "metres"
+            }
+          },
+          "common": true
+        },
+        "glow": {
+          "description": "Warm emissive glow. pulses=0 ramps up and stays; pulses>0 flashes that many times and returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "intensity": {
+              "default": 0.7,
+              "desc": "0..1"
+            },
+            "color": {
+              "default": "#ffd27a",
+              "desc": "hex"
+            },
+            "pulses": {
+              "default": 0,
+              "desc": "integer"
+            }
+          },
+          "common": true
+        },
+        "glow_off": {
+          "description": "Fade any glow back to nothing.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "cover": {
+          "description": "Pull the blanket up over the bed (every storey).",
+          "defaultDur": 0.8,
+          "params": {
+            "amount": {
+              "default": 1,
+              "desc": "0..1"
+            }
+          },
+          "common": false
+        },
+        "uncover": {
+          "description": "Throw the blanket back to the foot of the bed.",
+          "defaultDur": 0.6,
+          "params": {},
+          "common": false
+        }
+      },
+      "demo": [
+        {
+          "verb": "pop_in",
+          "at": 0,
+          "dur": 0.4
+        },
+        {
+          "verb": "cover",
+          "at": 1,
+          "dur": 0.8,
+          "amount": 1
+        },
+        {
+          "verb": "uncover",
+          "at": 2.4,
+          "dur": 0.6
+        },
+        {
+          "verb": "bounce",
+          "at": 3.3,
+          "dur": 0.6
+        }
+      ],
+      "variants": {
+        "single": {
+          "description": "Wooden single bed with head and foot boards.",
+          "colors": {
+            "frame": "#8a5a35",
+            "mattress": "#f0ead8",
+            "blanket": "#4f79a8",
+            "pillow": "#ffffff",
+            "metal": "#cfd3dc"
+          },
+          "params": {
+            "length": 2,
+            "width": 1,
+            "covered": 0.7
+          },
+          "size": {
+            "w": 2,
+            "h": 1.025,
+            "d": 1
+          },
+          "anchors": [
+            "pillow",
+            "mattress_center",
+            "foot"
+          ],
+          "parts": [
+            "blanket_0",
+            "headboard",
+            "footboard"
+          ]
+        },
+        "double": {
+          "description": "Wide double bed with two pillows and a red quilt.",
+          "colors": {
+            "frame": "#5a3d28",
+            "mattress": "#f0ead8",
+            "blanket": "#c8553d",
+            "pillow": "#ffffff",
+            "metal": "#cfd3dc"
+          },
+          "params": {
+            "length": 2,
+            "width": 1.7,
+            "covered": 0.7
+          },
+          "size": {
+            "w": 2,
+            "h": 1.025,
+            "d": 1.7
+          },
+          "anchors": [
+            "pillow",
+            "mattress_center",
+            "foot"
+          ],
+          "parts": [
+            "blanket_0",
+            "headboard",
+            "footboard"
+          ]
+        },
+        "hospital": {
+          "description": "Metal hospital bed with side rails and wheels.",
+          "colors": {
+            "frame": "#cfd3dc",
+            "mattress": "#ffffff",
+            "blanket": "#9fc9e6",
+            "pillow": "#ffffff",
+            "metal": "#8a93a8"
+          },
+          "params": {
+            "length": 2,
+            "width": 0.95,
+            "covered": 0.7
+          },
+          "size": {
+            "w": 2,
+            "h": 1,
+            "d": 0.95
+          },
+          "anchors": [
+            "pillow",
+            "mattress_center",
+            "foot"
+          ],
+          "parts": [
+            "blanket_0",
+            "headboard",
+            "footboard"
+          ]
+        },
+        "crib": {
+          "description": "Baby crib with vertical bars.",
+          "colors": {
+            "frame": "#e8d8b8",
+            "mattress": "#f0ead8",
+            "blanket": "#f2b6c8",
+            "pillow": "#ffffff",
+            "metal": "#cfd3dc"
+          },
+          "params": {
+            "length": 1.25,
+            "width": 0.7,
+            "covered": 0.7
+          },
+          "size": {
+            "w": 1.25,
+            "h": 0.825,
+            "d": 0.7
+          },
+          "anchors": [
+            "pillow",
+            "mattress_center",
+            "foot"
+          ],
+          "parts": [
+            "blanket_0",
+            "headboard",
+            "footboard"
+          ]
+        },
+        "bunk": {
+          "description": "Two-storey bunk bed with a ladder.",
+          "colors": {
+            "frame": "#6b4a2e",
+            "mattress": "#f0ead8",
+            "blanket": "#3f8f6a",
+            "pillow": "#ffffff",
+            "metal": "#cfd3dc"
+          },
+          "params": {
+            "length": 2,
+            "width": 0.95,
+            "covered": 0.7
+          },
+          "size": {
+            "w": 2,
+            "h": 1.95,
+            "d": 1.018
+          },
+          "anchors": [
+            "pillow",
+            "mattress_center",
+            "foot"
+          ],
+          "parts": [
+            "blanket_0",
+            "blanket_1",
+            "headboard"
+          ]
+        }
+      }
+    },
+    "lamp": {
+      "id": "lamp",
+      "name": "Lamp",
+      "category": "lighting",
+      "tags": [
+        "lamp",
+        "light",
+        "lantern",
+        "candle",
+        "street",
+        "desk",
+        "night",
+        "dark",
+        "flame",
+        "bulb"
+      ],
+      "description": "Light sources that switch on, off and flicker: desk lamp (aimable), floor lamp, street lamp, oil lantern and candle with a living flame.",
+      "colorSlots": {
+        "base": "#2a2c44",
+        "pole": "#9aa0b0",
+        "shade": "#e56f5e",
+        "glass": "#d6f0ff",
+        "bulbOn": "#fff1b0",
+        "bulbOff": "#cfd3dc",
+        "beam": "#fff1b0",
+        "wax": "#f6ecd2",
+        "flame": "#ffb347"
+      },
+      "params": {
+        "height": {
+          "type": "number",
+          "default": 0.6,
+          "min": 0.15,
+          "max": 4,
+          "desc": "main height in metres (pole / candle / body)"
+        },
+        "on": {
+          "type": "boolean",
+          "default": true,
+          "desc": "start switched on"
+        },
+        "beam": {
+          "type": "boolean",
+          "default": true,
+          "desc": "show the soft light beam / halo"
+        }
+      },
+      "verbs": {
+        "pop_in": {
+          "description": "Scale up from nothing with an overshoot. The prop is hidden until the clip starts.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pop_out": {
+          "description": "Shrink to nothing and stay hidden.",
+          "defaultDur": 0.3,
+          "params": {},
+          "common": true
+        },
+        "drop_in": {
+          "description": "Fall from above and bounce to rest. Hidden until the clip starts.",
+          "defaultDur": 0.8,
+          "params": {
+            "height": {
+              "default": 2.5,
+              "desc": "start height in metres"
+            }
+          },
+          "common": true
+        },
+        "shake": {
+          "description": "Quick decaying rattle (impact, fear, rumble). Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.07,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 14,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "wobble": {
+          "description": "Slow sway that settles. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "amp": {
+              "default": 0.16,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 3,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "bounce": {
+          "description": "Hop up and down. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "height": {
+              "default": 0.3,
+              "desc": "metres"
+            },
+            "count": {
+              "default": 2,
+              "desc": "integer hops"
+            }
+          },
+          "common": true
+        },
+        "squash": {
+          "description": "Cartoon squash-and-stretch pulse. Returns to rest.",
+          "defaultDur": 0.4,
+          "params": {
+            "amount": {
+              "default": 0.22,
+              "desc": "0..0.5"
+            }
+          },
+          "common": true
+        },
+        "spin": {
+          "description": "Turn around the vertical axis by whole turns (looks identical at rest).",
+          "defaultDur": 0.8,
+          "params": {
+            "turns": {
+              "default": 1,
+              "desc": "integer turns"
+            }
+          },
+          "common": true
+        },
+        "turn": {
+          "description": "Rotate around the vertical axis and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": true
+        },
+        "slide": {
+          "description": "Move by an offset and stay there.",
+          "defaultDur": 0.8,
+          "params": {
+            "x": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "y": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "z": {
+              "default": 0,
+              "desc": "metres"
+            }
+          },
+          "common": true
+        },
+        "glow": {
+          "description": "Warm emissive glow. pulses=0 ramps up and stays; pulses>0 flashes that many times and returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "intensity": {
+              "default": 0.7,
+              "desc": "0..1"
+            },
+            "color": {
+              "default": "#ffd27a",
+              "desc": "hex"
+            },
+            "pulses": {
+              "default": 0,
+              "desc": "integer"
+            }
+          },
+          "common": true
+        },
+        "glow_off": {
+          "description": "Fade any glow back to nothing.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "switch_on": {
+          "description": "Light turns on.",
+          "defaultDur": 0.2,
+          "params": {},
+          "common": false
+        },
+        "switch_off": {
+          "description": "Light turns off.",
+          "defaultDur": 0.2,
+          "params": {},
+          "common": false
+        },
+        "flicker": {
+          "description": "Light stutters like a failing bulb. Returns to rest.",
+          "defaultDur": 0.8,
+          "params": {},
+          "common": false
+        },
+        "aim": {
+          "description": "Swing the lamp head (desk lamp only; others ignore it).",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 30,
+              "desc": "degrees"
+            }
+          },
+          "common": false
+        }
+      },
+      "demo": [
+        {
+          "verb": "switch_off",
+          "at": 0,
+          "dur": 0.01
+        },
+        {
+          "verb": "switch_on",
+          "at": 0.4,
+          "dur": 0.2
+        },
+        {
+          "verb": "flicker",
+          "at": 1.6,
+          "dur": 0.8
+        },
+        {
+          "verb": "aim",
+          "at": 2.8,
+          "dur": 0.6,
+          "deg": 35
+        }
+      ],
+      "variants": {
+        "desk": {
+          "description": "Articulated desk lamp with a coloured shade; `aim` swings the head.",
+          "colors": {
+            "base": "#2a2c44",
+            "pole": "#9aa0b0",
+            "shade": "#e56f5e",
+            "glass": "#d6f0ff",
+            "bulbOn": "#fff1b0",
+            "bulbOff": "#cfd3dc",
+            "beam": "#fff1b0",
+            "wax": "#f6ecd2",
+            "flame": "#ffb347"
+          },
+          "params": {
+            "height": 0.6,
+            "on": true,
+            "beam": true
+          },
+          "size": {
+            "w": 0.507,
+            "h": 0.608,
+            "d": 0.4
+          },
+          "anchors": [
+            "light",
+            "top",
+            "base"
+          ],
+          "parts": [
+            "arm1",
+            "arm2",
+            "head",
+            "shade",
+            "bulb",
+            "beam"
+          ]
+        },
+        "floor": {
+          "description": "Tall floor lamp with a drum shade.",
+          "colors": {
+            "base": "#3a3d5c",
+            "pole": "#c9a45a",
+            "shade": "#f0d9a0",
+            "glass": "#d6f0ff",
+            "bulbOn": "#fff1b0",
+            "bulbOff": "#cfd3dc",
+            "beam": "#fff1b0",
+            "wax": "#f6ecd2",
+            "flame": "#ffb347"
+          },
+          "params": {
+            "height": 1.6,
+            "on": true,
+            "beam": true
+          },
+          "size": {
+            "w": 0.54,
+            "h": 1.82,
+            "d": 0.54
+          },
+          "anchors": [
+            "light",
+            "top",
+            "base"
+          ],
+          "parts": [
+            "head",
+            "shade",
+            "bulb",
+            "beam"
+          ]
+        },
+        "street": {
+          "description": "Cast-iron street lamp with a swan-neck arm.",
+          "colors": {
+            "base": "#2a2c44",
+            "pole": "#3a3d5c",
+            "shade": "#2a2c44",
+            "glass": "#d6f0ff",
+            "bulbOn": "#fff1b0",
+            "bulbOff": "#cfd3dc",
+            "beam": "#fff1b0",
+            "wax": "#f6ecd2",
+            "flame": "#ffb347"
+          },
+          "params": {
+            "height": 3.2,
+            "on": true,
+            "beam": true
+          },
+          "size": {
+            "w": 1.06,
+            "h": 3.365,
+            "d": 0.56
+          },
+          "anchors": [
+            "light",
+            "top",
+            "base"
+          ],
+          "parts": [
+            "head",
+            "bulb",
+            "beam"
+          ]
+        },
+        "lantern": {
+          "description": "Old oil lantern with glass chimney, cap and ring handle.",
+          "colors": {
+            "base": "#5a5f73",
+            "pole": "#8a6a3a",
+            "shade": "#e56f5e",
+            "glass": "#d6f0ff",
+            "bulbOn": "#ffd27a",
+            "bulbOff": "#cfd3dc",
+            "beam": "#fff1b0",
+            "wax": "#f6ecd2",
+            "flame": "#ffb347"
+          },
+          "params": {
+            "height": 0.34,
+            "on": true,
+            "beam": true
+          },
+          "size": {
+            "w": 0.28,
+            "h": 0.614,
+            "d": 0.28
+          },
+          "anchors": [
+            "light",
+            "top",
+            "base"
+          ],
+          "parts": [
+            "head",
+            "chimney",
+            "bulb",
+            "beam"
+          ]
+        },
+        "candle": {
+          "description": "Candle on a brass dish with a flickering flame.",
+          "colors": {
+            "base": "#c9a45a",
+            "pole": "#9aa0b0",
+            "shade": "#e56f5e",
+            "glass": "#d6f0ff",
+            "bulbOn": "#fff1b0",
+            "bulbOff": "#cfd3dc",
+            "beam": "#fff1b0",
+            "wax": "#f6ecd2",
+            "flame": "#ffb347"
+          },
+          "params": {
+            "height": 0.3,
+            "on": true,
+            "beam": true
+          },
+          "size": {
+            "w": 0.465,
+            "h": 0.498,
+            "d": 0.34
+          },
+          "anchors": [
+            "light",
+            "top",
+            "base"
+          ],
+          "parts": [
+            "flame",
+            "beam"
+          ]
+        }
+      }
+    },
+    "clock": {
+      "id": "clock",
+      "name": "Clock",
+      "category": "time",
+      "tags": [
+        "clock",
+        "time",
+        "alarm",
+        "wall",
+        "grandfather",
+        "digital",
+        "hours",
+        "deadline",
+        "pendulum",
+        "morning"
+      ],
+      "description": "Clocks that show and move time: wall clock, ringing alarm clock, swinging grandfather clock and a digital clock. `set_time` jumps, `run` time-lapses, `ring` rattles the alarm.",
+      "colorSlots": {
+        "body": "#8a5a35",
+        "face": "#f6ecd2",
+        "rim": "#e0b13d",
+        "hands": "#2a2c44",
+        "accent": "#d94f4f",
+        "bell": "#cfd3dc",
+        "inside": "#2a1d2e",
+        "digit": "#ff5a4f"
+      },
+      "params": {
+        "hours": {
+          "type": "number",
+          "default": 10.1,
+          "min": 0,
+          "max": 12,
+          "desc": "time shown, as hours on a 12-hour dial (10.5 = 10:30)"
+        },
+        "seconds": {
+          "type": "boolean",
+          "default": true,
+          "desc": "show a second hand on analogue dials"
+        }
+      },
+      "verbs": {
+        "pop_in": {
+          "description": "Scale up from nothing with an overshoot. The prop is hidden until the clip starts.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pop_out": {
+          "description": "Shrink to nothing and stay hidden.",
+          "defaultDur": 0.3,
+          "params": {},
+          "common": true
+        },
+        "drop_in": {
+          "description": "Fall from above and bounce to rest. Hidden until the clip starts.",
+          "defaultDur": 0.8,
+          "params": {
+            "height": {
+              "default": 2.5,
+              "desc": "start height in metres"
+            }
+          },
+          "common": true
+        },
+        "shake": {
+          "description": "Quick decaying rattle (impact, fear, rumble). Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.07,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 14,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "wobble": {
+          "description": "Slow sway that settles. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "amp": {
+              "default": 0.16,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 3,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "bounce": {
+          "description": "Hop up and down. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "height": {
+              "default": 0.3,
+              "desc": "metres"
+            },
+            "count": {
+              "default": 2,
+              "desc": "integer hops"
+            }
+          },
+          "common": true
+        },
+        "squash": {
+          "description": "Cartoon squash-and-stretch pulse. Returns to rest.",
+          "defaultDur": 0.4,
+          "params": {
+            "amount": {
+              "default": 0.22,
+              "desc": "0..0.5"
+            }
+          },
+          "common": true
+        },
+        "spin": {
+          "description": "Turn around the vertical axis by whole turns (looks identical at rest).",
+          "defaultDur": 0.8,
+          "params": {
+            "turns": {
+              "default": 1,
+              "desc": "integer turns"
+            }
+          },
+          "common": true
+        },
+        "turn": {
+          "description": "Rotate around the vertical axis and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": true
+        },
+        "slide": {
+          "description": "Move by an offset and stay there.",
+          "defaultDur": 0.8,
+          "params": {
+            "x": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "y": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "z": {
+              "default": 0,
+              "desc": "metres"
+            }
+          },
+          "common": true
+        },
+        "glow": {
+          "description": "Warm emissive glow. pulses=0 ramps up and stays; pulses>0 flashes that many times and returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "intensity": {
+              "default": 0.7,
+              "desc": "0..1"
+            },
+            "color": {
+              "default": "#ffd27a",
+              "desc": "hex"
+            },
+            "pulses": {
+              "default": 0,
+              "desc": "integer"
+            }
+          },
+          "common": true
+        },
+        "glow_off": {
+          "description": "Fade any glow back to nothing.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "set_time": {
+          "description": "Move the hands to a time (blends smoothly).",
+          "defaultDur": 0.6,
+          "params": {
+            "hours": {
+              "default": 3,
+              "desc": "0..12"
+            }
+          },
+          "common": false
+        },
+        "run": {
+          "description": "Time-lapse: the hands spin forward by this many hours.",
+          "defaultDur": 1.5,
+          "params": {
+            "hours": {
+              "default": 1,
+              "desc": "hours to advance"
+            }
+          },
+          "common": false
+        },
+        "ring": {
+          "description": "Alarm rattles and rings (bells on the alarm clock; a shake on the others). Returns to rest.",
+          "defaultDur": 1.2,
+          "params": {},
+          "common": false
+        }
+      },
+      "demo": [
+        {
+          "verb": "set_time",
+          "at": 0,
+          "dur": 0.01,
+          "hours": 9
+        },
+        {
+          "verb": "run",
+          "at": 0.6,
+          "dur": 1.4,
+          "hours": 3
+        },
+        {
+          "verb": "ring",
+          "at": 2.6,
+          "dur": 1
+        },
+        {
+          "verb": "set_time",
+          "at": 3.8,
+          "dur": 0.4,
+          "hours": 12
+        }
+      ],
+      "variants": {
+        "wall": {
+          "description": "Round wall clock with a gold rim (origin at its bottom; hang it yourself).",
+          "colors": {
+            "body": "#6b4a2e",
+            "face": "#f6ecd2",
+            "rim": "#e0b13d",
+            "hands": "#2a2c44",
+            "accent": "#d94f4f",
+            "bell": "#cfd3dc",
+            "inside": "#2a1d2e",
+            "digit": "#ff5a4f"
+          },
+          "params": {
+            "hours": 10.1,
+            "seconds": true
+          },
+          "size": {
+            "w": 0.82,
+            "h": 0.82,
+            "d": 0.169
+          },
+          "anchors": [
+            "face",
+            "top"
+          ],
+          "parts": [
+            "case",
+            "dial",
+            "hand_h",
+            "hand_m",
+            "hand_s"
+          ]
+        },
+        "alarm": {
+          "description": "Twin-bell alarm clock that rattles and rings.",
+          "colors": {
+            "body": "#d94f4f",
+            "face": "#f6ecd2",
+            "rim": "#cfd3dc",
+            "hands": "#2a2c44",
+            "accent": "#2a2c44",
+            "bell": "#e0b13d",
+            "inside": "#2a1d2e",
+            "digit": "#ff5a4f"
+          },
+          "params": {
+            "hours": 6.5,
+            "seconds": true
+          },
+          "size": {
+            "w": 0.671,
+            "h": 0.775,
+            "d": 0.266
+          },
+          "anchors": [
+            "face",
+            "top"
+          ],
+          "parts": [
+            "case",
+            "dial",
+            "hand_h",
+            "hand_m",
+            "hand_s",
+            "bell_l",
+            "bell_r"
+          ]
+        },
+        "grandfather": {
+          "description": "Tall pendulum clock, always swinging.",
+          "colors": {
+            "body": "#6b4a2e",
+            "face": "#f6ecd2",
+            "rim": "#e0b13d",
+            "hands": "#2a2c44",
+            "accent": "#d94f4f",
+            "bell": "#cfd3dc",
+            "inside": "#2a1d2e",
+            "digit": "#ff5a4f"
+          },
+          "params": {
+            "hours": 3,
+            "seconds": false
+          },
+          "size": {
+            "w": 0.62,
+            "h": 2.125,
+            "d": 0.434
+          },
+          "anchors": [
+            "face",
+            "top"
+          ],
+          "parts": [
+            "base_case",
+            "waist",
+            "hood",
+            "pendulum",
+            "dial",
+            "hand_h",
+            "hand_m",
+            "hand_s"
+          ]
+        },
+        "digital": {
+          "description": "Bedside digital clock with red seven-segment digits.",
+          "colors": {
+            "body": "#2a2c44",
+            "face": "#f6ecd2",
+            "rim": "#e0b13d",
+            "hands": "#3a3d5c",
+            "accent": "#d94f4f",
+            "bell": "#cfd3dc",
+            "inside": "#2a1d2e",
+            "digit": "#ff5a4f"
+          },
+          "params": {
+            "hours": 7.25,
+            "seconds": true
+          },
+          "size": {
+            "w": 0.64,
+            "h": 0.32,
+            "d": 0.214
+          },
+          "anchors": [
+            "face",
+            "top"
+          ],
+          "parts": [
+            "case",
+            "digits",
+            "seg_0_a",
+            "seg_0_b",
+            "seg_0_c",
+            "seg_0_d",
+            "seg_0_e",
+            "seg_0_f",
+            "seg_0_g",
+            "seg_1_a",
+            "seg_1_b",
+            "seg_1_c",
+            "seg_1_d",
+            "seg_1_e",
+            "seg_1_f",
+            "seg_1_g",
+            "seg_2_a",
+            "seg_2_b",
+            "seg_2_c",
+            "seg_2_d",
+            "seg_2_e",
+            "seg_2_f",
+            "seg_2_g",
+            "seg_3_a",
+            "seg_3_b",
+            "seg_3_c",
+            "seg_3_d",
+            "seg_3_e",
+            "seg_3_f",
+            "seg_3_g"
+          ]
+        }
+      }
+    },
+    "couch": {
+      "id": "couch",
+      "name": "Couch",
+      "category": "furniture",
+      "tags": [
+        "couch",
+        "sofa",
+        "loveseat",
+        "living",
+        "room",
+        "seat",
+        "cushion",
+        "futon",
+        "sectional"
+      ],
+      "description": "Upholstered living-room couches: three-seat sofa, loveseat, L-sectional and futon.",
+      "colorSlots": {
+        "fabric": "#4f79a8",
+        "cushion": "#5f8bb8",
+        "legs": "#6e4a2e",
+        "trim": "#38577a"
+      },
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 2.1,
+          "min": 1.2,
+          "max": 3.4,
+          "desc": "metres left to right"
+        },
+        "depth": {
+          "type": "number",
+          "default": 0.9,
+          "min": 0.65,
+          "max": 1.4,
+          "desc": "metres front to back"
+        },
+        "height": {
+          "type": "number",
+          "default": 0.85,
+          "min": 0.6,
+          "max": 1.2,
+          "desc": "backrest height in metres"
+        },
+        "cushions": {
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 4,
+          "desc": "number of seat cushions"
+        }
+      },
+      "verbs": {
+        "pop_in": {
+          "description": "Scale up from nothing with an overshoot. The prop is hidden until the clip starts.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pop_out": {
+          "description": "Shrink to nothing and stay hidden.",
+          "defaultDur": 0.3,
+          "params": {},
+          "common": true
+        },
+        "drop_in": {
+          "description": "Fall from above and bounce to rest. Hidden until the clip starts.",
+          "defaultDur": 0.8,
+          "params": {
+            "height": {
+              "default": 2.5,
+              "desc": "start height in metres"
+            }
+          },
+          "common": true
+        },
+        "shake": {
+          "description": "Quick decaying rattle (impact, fear, rumble). Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.07,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 14,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "wobble": {
+          "description": "Slow sway that settles. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "amp": {
+              "default": 0.16,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 3,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "bounce": {
+          "description": "Hop up and down. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "height": {
+              "default": 0.3,
+              "desc": "metres"
+            },
+            "count": {
+              "default": 2,
+              "desc": "integer hops"
+            }
+          },
+          "common": true
+        },
+        "squash": {
+          "description": "Cartoon squash-and-stretch pulse. Returns to rest.",
+          "defaultDur": 0.4,
+          "params": {
+            "amount": {
+              "default": 0.22,
+              "desc": "0..0.5"
+            }
+          },
+          "common": true
+        },
+        "spin": {
+          "description": "Turn around the vertical axis by whole turns (looks identical at rest).",
+          "defaultDur": 0.8,
+          "params": {
+            "turns": {
+              "default": 1,
+              "desc": "integer turns"
+            }
+          },
+          "common": true
+        },
+        "turn": {
+          "description": "Rotate around the vertical axis and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": true
+        },
+        "slide": {
+          "description": "Move by an offset and stay there.",
+          "defaultDur": 0.8,
+          "params": {
+            "x": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "y": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "z": {
+              "default": 0,
+              "desc": "metres"
+            }
+          },
+          "common": true
+        },
+        "glow": {
+          "description": "Warm emissive glow. pulses=0 ramps up and stays; pulses>0 flashes that many times and returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "intensity": {
+              "default": 0.7,
+              "desc": "0..1"
+            },
+            "color": {
+              "default": "#ffd27a",
+              "desc": "hex"
+            },
+            "pulses": {
+              "default": 0,
+              "desc": "integer"
+            }
+          },
+          "common": true
+        },
+        "glow_off": {
+          "description": "Fade any glow back to nothing.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "plump": {
+          "description": "Seat cushions squish down and spring back, as if someone just sat or stood up.",
+          "defaultDur": 0.5,
+          "params": {
+            "amp": {
+              "default": 0.18,
+              "desc": "squish fraction"
+            }
+          },
+          "common": false
+        }
+      },
+      "demo": [
+        {
+          "verb": "pop_in",
+          "at": 0,
+          "dur": 0.4
+        },
+        {
+          "verb": "plump",
+          "at": 0.8,
+          "dur": 0.5
+        },
+        {
+          "verb": "bounce",
+          "at": 1.8,
+          "dur": 0.5
+        }
+      ],
+      "variants": {
+        "sofa": {
+          "description": "Classic three-seat living-room sofa with plump armrests and wooden legs.",
+          "colors": {
+            "fabric": "#4f79a8",
+            "cushion": "#5f8bb8",
+            "legs": "#6e4a2e",
+            "trim": "#38577a"
+          },
+          "params": {
+            "width": 2.1,
+            "depth": 0.9,
+            "height": 0.85,
+            "cushions": 3
+          },
+          "size": {
+            "w": 2.1,
+            "h": 0.83,
+            "d": 0.915
+          },
+          "anchors": [
+            "seat",
+            "top",
+            "front"
+          ],
+          "parts": [
+            "base",
+            "backrest",
+            "cushions"
+          ]
+        },
+        "loveseat": {
+          "description": "Compact two-seat loveseat in warm rust fabric.",
+          "colors": {
+            "fabric": "#b65a42",
+            "cushion": "#c96d54",
+            "legs": "#6e4a2e",
+            "trim": "#8a3f2d"
+          },
+          "params": {
+            "width": 1.5,
+            "depth": 0.85,
+            "height": 0.84,
+            "cushions": 2
+          },
+          "size": {
+            "w": 1.5,
+            "h": 0.82,
+            "d": 0.865
+          },
+          "anchors": [
+            "seat",
+            "top",
+            "front"
+          ],
+          "parts": [
+            "base",
+            "backrest",
+            "cushions"
+          ]
+        },
+        "sectional": {
+          "description": "Wide modern sectional with low profile and sage fabric.",
+          "colors": {
+            "fabric": "#5e856d",
+            "cushion": "#719980",
+            "legs": "#2a2f48",
+            "trim": "#43614e"
+          },
+          "params": {
+            "width": 2.6,
+            "depth": 1,
+            "height": 0.78,
+            "cushions": 4
+          },
+          "size": {
+            "w": 2.6,
+            "h": 0.76,
+            "d": 1.015
+          },
+          "anchors": [
+            "seat",
+            "top",
+            "front"
+          ],
+          "parts": [
+            "base",
+            "backrest",
+            "cushions"
+          ]
+        },
+        "futon": {
+          "description": "Minimalist wooden-frame futon without armrests.",
+          "colors": {
+            "fabric": "#d9b87a",
+            "cushion": "#e5c88f",
+            "legs": "#8a5a35",
+            "trim": "#b89458"
+          },
+          "params": {
+            "width": 1.9,
+            "depth": 0.95,
+            "height": 0.76,
+            "cushions": 2
+          },
+          "size": {
+            "w": 1.9,
+            "h": 0.74,
+            "d": 0.965
+          },
+          "anchors": [
+            "seat",
+            "top",
+            "front"
+          ],
+          "parts": [
+            "base",
+            "backrest",
+            "cushions"
+          ]
+        }
+      }
+    },
+    "fridge": {
+      "id": "fridge",
+      "name": "Fridge",
+      "category": "appliances",
+      "tags": [
+        "fridge",
+        "refrigerator",
+        "kitchen",
+        "freezer",
+        "food",
+        "appliance",
+        "cold",
+        "door"
+      ],
+      "description": "Kitchen refrigerator with hinged door, handle, interior shelves and cold light when opened.",
+      "colorSlots": {
+        "body": "#e8eef5",
+        "door": "#f4f8fc",
+        "inside": "#b8d7eb",
+        "trim": "#b8c2d0",
+        "handle": "#8d99ae",
+        "shelf": "#d6e9f5",
+        "light": "#d8f3ff"
+      },
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 0.9,
+          "min": 0.5,
+          "max": 1.5,
+          "desc": "metres left to right"
+        },
+        "depth": {
+          "type": "number",
+          "default": 0.8,
+          "min": 0.45,
+          "max": 1.2,
+          "desc": "metres front to back"
+        },
+        "height": {
+          "type": "number",
+          "default": 1.95,
+          "min": 0.85,
+          "max": 2.4,
+          "desc": "total height in metres"
+        },
+        "open": {
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "desc": "start partly open (0..1)"
+        }
+      },
+      "verbs": {
+        "pop_in": {
+          "description": "Scale up from nothing with an overshoot. The prop is hidden until the clip starts.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pop_out": {
+          "description": "Shrink to nothing and stay hidden.",
+          "defaultDur": 0.3,
+          "params": {},
+          "common": true
+        },
+        "drop_in": {
+          "description": "Fall from above and bounce to rest. Hidden until the clip starts.",
+          "defaultDur": 0.8,
+          "params": {
+            "height": {
+              "default": 2.5,
+              "desc": "start height in metres"
+            }
+          },
+          "common": true
+        },
+        "shake": {
+          "description": "Quick decaying rattle (impact, fear, rumble). Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.07,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 14,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "wobble": {
+          "description": "Slow sway that settles. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "amp": {
+              "default": 0.16,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 3,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "bounce": {
+          "description": "Hop up and down. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "height": {
+              "default": 0.3,
+              "desc": "metres"
+            },
+            "count": {
+              "default": 2,
+              "desc": "integer hops"
+            }
+          },
+          "common": true
+        },
+        "squash": {
+          "description": "Cartoon squash-and-stretch pulse. Returns to rest.",
+          "defaultDur": 0.4,
+          "params": {
+            "amount": {
+              "default": 0.22,
+              "desc": "0..0.5"
+            }
+          },
+          "common": true
+        },
+        "spin": {
+          "description": "Turn around the vertical axis by whole turns (looks identical at rest).",
+          "defaultDur": 0.8,
+          "params": {
+            "turns": {
+              "default": 1,
+              "desc": "integer turns"
+            }
+          },
+          "common": true
+        },
+        "turn": {
+          "description": "Rotate around the vertical axis and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": true
+        },
+        "slide": {
+          "description": "Move by an offset and stay there.",
+          "defaultDur": 0.8,
+          "params": {
+            "x": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "y": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "z": {
+              "default": 0,
+              "desc": "metres"
+            }
+          },
+          "common": true
+        },
+        "glow": {
+          "description": "Warm emissive glow. pulses=0 ramps up and stays; pulses>0 flashes that many times and returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "intensity": {
+              "default": 0.7,
+              "desc": "0..1"
+            },
+            "color": {
+              "default": "#ffd27a",
+              "desc": "hex"
+            },
+            "pulses": {
+              "default": 0,
+              "desc": "integer"
+            }
+          },
+          "common": true
+        },
+        "glow_off": {
+          "description": "Fade any glow back to nothing.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "open": {
+          "description": "Swing the fridge door open and turn on the interior light.",
+          "defaultDur": 0.6,
+          "params": {
+            "angle": {
+              "default": 100,
+              "desc": "degrees"
+            }
+          },
+          "common": false
+        },
+        "close": {
+          "description": "Swing the fridge door shut.",
+          "defaultDur": 0.45,
+          "params": {},
+          "common": false
+        },
+        "rattle": {
+          "description": "Fridge hums and shakes.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.025,
+              "desc": "metres"
+            }
+          },
+          "common": false
+        }
+      },
+      "demo": [
+        {
+          "verb": "pop_in",
+          "at": 0,
+          "dur": 0.4
+        },
+        {
+          "verb": "open",
+          "at": 0.8,
+          "dur": 0.6
+        },
+        {
+          "verb": "rattle",
+          "at": 1.8,
+          "dur": 0.6
+        },
+        {
+          "verb": "close",
+          "at": 2.8,
+          "dur": 0.5
+        }
+      ],
+      "variants": {
+        "modern": {
+          "description": "Tall modern two-door fridge with top freezer and brushed metal handles.",
+          "colors": {
+            "body": "#e8eef5",
+            "door": "#f4f8fc",
+            "inside": "#b8d7eb",
+            "trim": "#b8c2d0",
+            "handle": "#8d99ae",
+            "shelf": "#d6e9f5",
+            "light": "#d8f3ff"
+          },
+          "params": {
+            "width": 0.9,
+            "depth": 0.8,
+            "height": 1.95,
+            "open": 0
+          },
+          "size": {
+            "w": 0.9,
+            "h": 1.95,
+            "d": 0.848
+          },
+          "anchors": [
+            "handle",
+            "front",
+            "top"
+          ],
+          "parts": [
+            "cabinet",
+            "interior",
+            "doorHinge",
+            "doorLower",
+            "doorUpper",
+            "lightCone"
+          ]
+        },
+        "retro": {
+          "description": "Rounded pastel-mint 1950s fridge with chrome handles.",
+          "colors": {
+            "body": "#8cd3c5",
+            "door": "#9be0d2",
+            "inside": "#b8d7eb",
+            "trim": "#e6edf2",
+            "handle": "#d8dee9",
+            "shelf": "#d6e9f5",
+            "light": "#d8f3ff"
+          },
+          "params": {
+            "width": 0.88,
+            "depth": 0.78,
+            "height": 1.85,
+            "open": 0
+          },
+          "size": {
+            "w": 0.88,
+            "h": 1.85,
+            "d": 0.827
+          },
+          "anchors": [
+            "handle",
+            "front",
+            "top"
+          ],
+          "parts": [
+            "cabinet",
+            "interior",
+            "doorHinge",
+            "doorLower",
+            "doorUpper",
+            "lightCone"
+          ]
+        },
+        "mini": {
+          "description": "Compact under-counter mini fridge.",
+          "colors": {
+            "body": "#5a677d",
+            "door": "#6b788e",
+            "inside": "#b8d7eb",
+            "trim": "#b8c2d0",
+            "handle": "#c0c6d4",
+            "shelf": "#d6e9f5",
+            "light": "#d8f3ff"
+          },
+          "params": {
+            "width": 0.6,
+            "depth": 0.58,
+            "height": 0.92,
+            "open": 0
+          },
+          "size": {
+            "w": 0.6,
+            "h": 0.92,
+            "d": 0.62
+          },
+          "anchors": [
+            "handle",
+            "front",
+            "top"
+          ],
+          "parts": [
+            "cabinet",
+            "interior",
+            "doorHinge",
+            "doorMesh",
+            "lightCone"
+          ]
+        },
+        "cream": {
+          "description": "Warm cream farmhouse refrigerator.",
+          "colors": {
+            "body": "#f2e5cc",
+            "door": "#faf0db",
+            "inside": "#b8d7eb",
+            "trim": "#c9b38c",
+            "handle": "#b08952",
+            "shelf": "#d6e9f5",
+            "light": "#d8f3ff"
+          },
+          "params": {
+            "width": 0.92,
+            "depth": 0.82,
+            "height": 1.95,
+            "open": 0
+          },
+          "size": {
+            "w": 0.92,
+            "h": 1.95,
+            "d": 0.868
+          },
+          "anchors": [
+            "handle",
+            "front",
+            "top"
+          ],
+          "parts": [
+            "cabinet",
+            "interior",
+            "doorHinge",
+            "doorLower",
+            "doorUpper",
+            "lightCone"
+          ]
+        }
+      }
+    },
+    "toaster": {
+      "id": "toaster",
+      "name": "Toaster",
+      "category": "appliances",
+      "tags": [
+        "toaster",
+        "kitchen",
+        "toast",
+        "bread",
+        "breakfast",
+        "appliance",
+        "counter"
+      ],
+      "description": "Countertop toaster with lever and pop-up toast slices.",
+      "colorSlots": {
+        "body": "#c8d0dc",
+        "trim": "#383d4a",
+        "lever": "#222530",
+        "bread": "#e2b270",
+        "crust": "#9c612d",
+        "glow": "#ff6b2b"
+      },
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 0.38,
+          "min": 0.24,
+          "max": 0.6,
+          "desc": "metres left to right"
+        },
+        "depth": {
+          "type": "number",
+          "default": 0.26,
+          "min": 0.18,
+          "max": 0.4,
+          "desc": "metres front to back"
+        },
+        "height": {
+          "type": "number",
+          "default": 0.26,
+          "min": 0.18,
+          "max": 0.4,
+          "desc": "body height in metres"
+        }
+      },
+      "verbs": {
+        "pop_in": {
+          "description": "Scale up from nothing with an overshoot. The prop is hidden until the clip starts.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pop_out": {
+          "description": "Shrink to nothing and stay hidden.",
+          "defaultDur": 0.3,
+          "params": {},
+          "common": true
+        },
+        "drop_in": {
+          "description": "Fall from above and bounce to rest. Hidden until the clip starts.",
+          "defaultDur": 0.8,
+          "params": {
+            "height": {
+              "default": 2.5,
+              "desc": "start height in metres"
+            }
+          },
+          "common": true
+        },
+        "shake": {
+          "description": "Quick decaying rattle (impact, fear, rumble). Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.07,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 14,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "wobble": {
+          "description": "Slow sway that settles. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "amp": {
+              "default": 0.16,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 3,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "bounce": {
+          "description": "Hop up and down. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "height": {
+              "default": 0.3,
+              "desc": "metres"
+            },
+            "count": {
+              "default": 2,
+              "desc": "integer hops"
+            }
+          },
+          "common": true
+        },
+        "squash": {
+          "description": "Cartoon squash-and-stretch pulse. Returns to rest.",
+          "defaultDur": 0.4,
+          "params": {
+            "amount": {
+              "default": 0.22,
+              "desc": "0..0.5"
+            }
+          },
+          "common": true
+        },
+        "spin": {
+          "description": "Turn around the vertical axis by whole turns (looks identical at rest).",
+          "defaultDur": 0.8,
+          "params": {
+            "turns": {
+              "default": 1,
+              "desc": "integer turns"
+            }
+          },
+          "common": true
+        },
+        "turn": {
+          "description": "Rotate around the vertical axis and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": true
+        },
+        "slide": {
+          "description": "Move by an offset and stay there.",
+          "defaultDur": 0.8,
+          "params": {
+            "x": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "y": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "z": {
+              "default": 0,
+              "desc": "metres"
+            }
+          },
+          "common": true
+        },
+        "glow": {
+          "description": "Warm emissive glow. pulses=0 ramps up and stays; pulses>0 flashes that many times and returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "intensity": {
+              "default": 0.7,
+              "desc": "0..1"
+            },
+            "color": {
+              "default": "#ffd27a",
+              "desc": "hex"
+            },
+            "pulses": {
+              "default": 0,
+              "desc": "integer"
+            }
+          },
+          "common": true
+        },
+        "glow_off": {
+          "description": "Fade any glow back to nothing.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "push_down": {
+          "description": "Push the toaster lever down and heat the slots.",
+          "defaultDur": 0.35,
+          "params": {},
+          "common": false
+        },
+        "pop_up": {
+          "description": "Toast pops up energetically!",
+          "defaultDur": 0.45,
+          "params": {},
+          "common": false
+        }
+      },
+      "demo": [
+        {
+          "verb": "pop_in",
+          "at": 0,
+          "dur": 0.4
+        },
+        {
+          "verb": "push_down",
+          "at": 0.8,
+          "dur": 0.35
+        },
+        {
+          "verb": "pop_up",
+          "at": 2,
+          "dur": 0.45
+        }
+      ],
+      "variants": {
+        "chrome": {
+          "description": "Shiny chrome two-slice toaster with black trim.",
+          "colors": {
+            "body": "#c8d0dc",
+            "trim": "#383d4a",
+            "lever": "#222530",
+            "bread": "#e2b270",
+            "crust": "#9c612d",
+            "glow": "#ff6b2b"
+          },
+          "params": {
+            "width": 0.38,
+            "depth": 0.26,
+            "height": 0.26
+          },
+          "size": {
+            "w": 0.455,
+            "h": 0.362,
+            "d": 0.29
+          },
+          "anchors": [
+            "top",
+            "front"
+          ],
+          "parts": [
+            "base",
+            "body",
+            "glow",
+            "toast",
+            "lever"
+          ]
+        },
+        "retro": {
+          "description": "Rounded pastel-red retro toaster.",
+          "colors": {
+            "body": "#d9534f",
+            "trim": "#e8ecf2",
+            "lever": "#e8ecf2",
+            "bread": "#e2b270",
+            "crust": "#9c612d",
+            "glow": "#ff6b2b"
+          },
+          "params": {
+            "width": 0.4,
+            "depth": 0.28,
+            "height": 0.27
+          },
+          "size": {
+            "w": 0.475,
+            "h": 0.372,
+            "d": 0.31
+          },
+          "anchors": [
+            "top",
+            "front"
+          ],
+          "parts": [
+            "base",
+            "body",
+            "glow",
+            "toast",
+            "lever"
+          ]
+        },
+        "cream": {
+          "description": "Warm cream kitchen toaster.",
+          "colors": {
+            "body": "#f0e2c6",
+            "trim": "#6e5239",
+            "lever": "#d9b04a",
+            "bread": "#e2b270",
+            "crust": "#9c612d",
+            "glow": "#ff6b2b"
+          },
+          "params": {
+            "width": 0.38,
+            "depth": 0.26,
+            "height": 0.26
+          },
+          "size": {
+            "w": 0.455,
+            "h": 0.362,
+            "d": 0.29
+          },
+          "anchors": [
+            "top",
+            "front"
+          ],
+          "parts": [
+            "base",
+            "body",
+            "glow",
+            "toast",
+            "lever"
+          ]
+        },
+        "dark": {
+          "description": "Matte charcoal modern toaster.",
+          "colors": {
+            "body": "#3b4252",
+            "trim": "#1d1b2e",
+            "lever": "#c0c6d4",
+            "bread": "#e2b270",
+            "crust": "#9c612d",
+            "glow": "#ff6b2b"
+          },
+          "params": {
+            "width": 0.42,
+            "depth": 0.27,
+            "height": 0.26
+          },
+          "size": {
+            "w": 0.495,
+            "h": 0.362,
+            "d": 0.3
+          },
+          "anchors": [
+            "top",
+            "front"
+          ],
+          "parts": [
+            "base",
+            "body",
+            "glow",
+            "toast",
+            "lever"
+          ]
+        }
+      }
+    },
+    "shredder": {
+      "id": "shredder",
+      "name": "Shredder",
+      "category": "office",
+      "tags": [
+        "shredder",
+        "paper",
+        "office",
+        "destroy",
+        "brain",
+        "file",
+        "document",
+        "delete"
+      ],
+      "description": "Office paper shredder with top feed slot, glowing status light, and animated paper strips.",
+      "colorSlots": {
+        "body": "#3b4252",
+        "head": "#252934",
+        "trim": "#565f75",
+        "bin": "#4c566a",
+        "led": "#4ce08a",
+        "paper": "#f5ecd2"
+      },
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 0.55,
+          "min": 0.3,
+          "max": 1,
+          "desc": "metres left to right"
+        },
+        "depth": {
+          "type": "number",
+          "default": 0.42,
+          "min": 0.25,
+          "max": 0.8,
+          "desc": "metres front to back"
+        },
+        "height": {
+          "type": "number",
+          "default": 0.88,
+          "min": 0.45,
+          "max": 1.4,
+          "desc": "total height in metres"
+        }
+      },
+      "verbs": {
+        "pop_in": {
+          "description": "Scale up from nothing with an overshoot. The prop is hidden until the clip starts.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pop_out": {
+          "description": "Shrink to nothing and stay hidden.",
+          "defaultDur": 0.3,
+          "params": {},
+          "common": true
+        },
+        "drop_in": {
+          "description": "Fall from above and bounce to rest. Hidden until the clip starts.",
+          "defaultDur": 0.8,
+          "params": {
+            "height": {
+              "default": 2.5,
+              "desc": "start height in metres"
+            }
+          },
+          "common": true
+        },
+        "shake": {
+          "description": "Quick decaying rattle (impact, fear, rumble). Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.07,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 14,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "wobble": {
+          "description": "Slow sway that settles. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "amp": {
+              "default": 0.16,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 3,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "bounce": {
+          "description": "Hop up and down. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "height": {
+              "default": 0.3,
+              "desc": "metres"
+            },
+            "count": {
+              "default": 2,
+              "desc": "integer hops"
+            }
+          },
+          "common": true
+        },
+        "squash": {
+          "description": "Cartoon squash-and-stretch pulse. Returns to rest.",
+          "defaultDur": 0.4,
+          "params": {
+            "amount": {
+              "default": 0.22,
+              "desc": "0..0.5"
+            }
+          },
+          "common": true
+        },
+        "spin": {
+          "description": "Turn around the vertical axis by whole turns (looks identical at rest).",
+          "defaultDur": 0.8,
+          "params": {
+            "turns": {
+              "default": 1,
+              "desc": "integer turns"
+            }
+          },
+          "common": true
+        },
+        "turn": {
+          "description": "Rotate around the vertical axis and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": true
+        },
+        "slide": {
+          "description": "Move by an offset and stay there.",
+          "defaultDur": 0.8,
+          "params": {
+            "x": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "y": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "z": {
+              "default": 0,
+              "desc": "metres"
+            }
+          },
+          "common": true
+        },
+        "glow": {
+          "description": "Warm emissive glow. pulses=0 ramps up and stays; pulses>0 flashes that many times and returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "intensity": {
+              "default": 0.7,
+              "desc": "0..1"
+            },
+            "color": {
+              "default": "#ffd27a",
+              "desc": "hex"
+            },
+            "pulses": {
+              "default": 0,
+              "desc": "integer"
+            }
+          },
+          "common": true
+        },
+        "glow_off": {
+          "description": "Fade any glow back to nothing.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "shred": {
+          "description": "Feed paper into the slot while the shredder vibrates and strips flutter out.",
+          "defaultDur": 1.1,
+          "params": {},
+          "common": false
+        }
+      },
+      "demo": [
+        {
+          "verb": "pop_in",
+          "at": 0,
+          "dur": 0.4
+        },
+        {
+          "verb": "shred",
+          "at": 0.8,
+          "dur": 1.2
+        },
+        {
+          "verb": "shake",
+          "at": 2.2,
+          "dur": 0.5
+        }
+      ],
+      "variants": {
+        "office": {
+          "description": "Standard dark-slate office shredder with green power LED.",
+          "colors": {
+            "body": "#3b4252",
+            "head": "#252934",
+            "trim": "#565f75",
+            "bin": "#4c566a",
+            "led": "#4ce08a",
+            "paper": "#f5ecd2"
+          },
+          "params": {
+            "width": 0.55,
+            "depth": 0.42,
+            "height": 0.88
+          },
+          "size": {
+            "w": 0.58,
+            "h": 1.14,
+            "d": 0.482
+          },
+          "anchors": [
+            "slot",
+            "top",
+            "front"
+          ],
+          "parts": [
+            "bin",
+            "head",
+            "led",
+            "sheet",
+            "strips"
+          ]
+        },
+        "heavy": {
+          "description": "Wide heavy-duty archive shredder in industrial grey.",
+          "colors": {
+            "body": "#6d7384",
+            "head": "#3d424f",
+            "trim": "#9aa2b2",
+            "bin": "#4c566a",
+            "led": "#ff9f43",
+            "paper": "#f5ecd2"
+          },
+          "params": {
+            "width": 0.72,
+            "depth": 0.5,
+            "height": 1.02
+          },
+          "size": {
+            "w": 0.75,
+            "h": 1.28,
+            "d": 0.562
+          },
+          "anchors": [
+            "slot",
+            "top",
+            "front"
+          ],
+          "parts": [
+            "bin",
+            "head",
+            "led",
+            "sheet",
+            "strips"
+          ]
+        },
+        "desk": {
+          "description": "Compact cream desk-side shredder.",
+          "colors": {
+            "body": "#e6dcc8",
+            "head": "#5c5346",
+            "trim": "#c9bca3",
+            "bin": "#d4c8b0",
+            "led": "#4ce08a",
+            "paper": "#f5ecd2"
+          },
+          "params": {
+            "width": 0.4,
+            "depth": 0.3,
+            "height": 0.56
+          },
+          "size": {
+            "w": 0.43,
+            "h": 0.82,
+            "d": 0.362
+          },
+          "anchors": [
+            "slot",
+            "top",
+            "front"
+          ],
+          "parts": [
+            "bin",
+            "head",
+            "led",
+            "sheet",
+            "strips"
+          ]
+        },
+        "danger": {
+          "description": "Red-accented emergency memory shredder.",
+          "colors": {
+            "body": "#4a3538",
+            "head": "#2b1e22",
+            "trim": "#d94848",
+            "bin": "#4c566a",
+            "led": "#ff4d4d",
+            "paper": "#f5ecd2"
+          },
+          "params": {
+            "width": 0.6,
+            "depth": 0.44,
+            "height": 0.92
+          },
+          "size": {
+            "w": 0.63,
+            "h": 1.18,
+            "d": 0.502
+          },
+          "anchors": [
+            "slot",
+            "top",
+            "front"
+          ],
+          "parts": [
+            "bin",
+            "head",
+            "led",
+            "sheet",
+            "strips"
+          ]
+        }
+      }
+    },
+    "folder": {
+      "id": "folder",
+      "name": "Folder",
+      "category": "office",
+      "tags": [
+        "folder",
+        "file",
+        "document",
+        "office",
+        "brain",
+        "dossier",
+        "record",
+        "paper"
+      ],
+      "description": "Tabbed manila or coloured file folder that opens to reveal an inner paper sheet.",
+      "colorSlots": {
+        "cover": "#e6c67c",
+        "tab": "#d4b060",
+        "paper": "#faf6eb",
+        "label": "#2b2d42"
+      },
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 0.42,
+          "min": 0.2,
+          "max": 0.9,
+          "desc": "metres left to right"
+        },
+        "depth": {
+          "type": "number",
+          "default": 0.54,
+          "min": 0.25,
+          "max": 1.1,
+          "desc": "metres front to back"
+        },
+        "thickness": {
+          "type": "number",
+          "default": 0.065,
+          "min": 0.03,
+          "max": 0.16,
+          "desc": "spine thickness in metres"
+        },
+        "open": {
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "desc": "start partly open (0..1)"
+        }
+      },
+      "verbs": {
+        "pop_in": {
+          "description": "Scale up from nothing with an overshoot. The prop is hidden until the clip starts.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "pop_out": {
+          "description": "Shrink to nothing and stay hidden.",
+          "defaultDur": 0.3,
+          "params": {},
+          "common": true
+        },
+        "drop_in": {
+          "description": "Fall from above and bounce to rest. Hidden until the clip starts.",
+          "defaultDur": 0.8,
+          "params": {
+            "height": {
+              "default": 2.5,
+              "desc": "start height in metres"
+            }
+          },
+          "common": true
+        },
+        "shake": {
+          "description": "Quick decaying rattle (impact, fear, rumble). Returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "amp": {
+              "default": 0.07,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 14,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "wobble": {
+          "description": "Slow sway that settles. Returns to rest.",
+          "defaultDur": 1,
+          "params": {
+            "amp": {
+              "default": 0.16,
+              "desc": "radians"
+            },
+            "freq": {
+              "default": 3,
+              "desc": "hertz"
+            }
+          },
+          "common": true
+        },
+        "bounce": {
+          "description": "Hop up and down. Returns to rest.",
+          "defaultDur": 0.7,
+          "params": {
+            "height": {
+              "default": 0.3,
+              "desc": "metres"
+            },
+            "count": {
+              "default": 2,
+              "desc": "integer hops"
+            }
+          },
+          "common": true
+        },
+        "squash": {
+          "description": "Cartoon squash-and-stretch pulse. Returns to rest.",
+          "defaultDur": 0.4,
+          "params": {
+            "amount": {
+              "default": 0.22,
+              "desc": "0..0.5"
+            }
+          },
+          "common": true
+        },
+        "spin": {
+          "description": "Turn around the vertical axis by whole turns (looks identical at rest).",
+          "defaultDur": 0.8,
+          "params": {
+            "turns": {
+              "default": 1,
+              "desc": "integer turns"
+            }
+          },
+          "common": true
+        },
+        "turn": {
+          "description": "Rotate around the vertical axis and stay there.",
+          "defaultDur": 0.6,
+          "params": {
+            "deg": {
+              "default": 90,
+              "desc": "degrees"
+            }
+          },
+          "common": true
+        },
+        "slide": {
+          "description": "Move by an offset and stay there.",
+          "defaultDur": 0.8,
+          "params": {
+            "x": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "y": {
+              "default": 0,
+              "desc": "metres"
+            },
+            "z": {
+              "default": 0,
+              "desc": "metres"
+            }
+          },
+          "common": true
+        },
+        "glow": {
+          "description": "Warm emissive glow. pulses=0 ramps up and stays; pulses>0 flashes that many times and returns to rest.",
+          "defaultDur": 0.6,
+          "params": {
+            "intensity": {
+              "default": 0.7,
+              "desc": "0..1"
+            },
+            "color": {
+              "default": "#ffd27a",
+              "desc": "hex"
+            },
+            "pulses": {
+              "default": 0,
+              "desc": "integer"
+            }
+          },
+          "common": true
+        },
+        "glow_off": {
+          "description": "Fade any glow back to nothing.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": true
+        },
+        "open": {
+          "description": "Open the top cover of the folder.",
+          "defaultDur": 0.5,
+          "params": {
+            "angle": {
+              "default": 130,
+              "desc": "degrees"
+            }
+          },
+          "common": false
+        },
+        "close": {
+          "description": "Close the folder.",
+          "defaultDur": 0.4,
+          "params": {},
+          "common": false
+        }
+      },
+      "demo": [
+        {
+          "verb": "pop_in",
+          "at": 0,
+          "dur": 0.4
+        },
+        {
+          "verb": "open",
+          "at": 0.8,
+          "dur": 0.5
+        },
+        {
+          "verb": "close",
+          "at": 2,
+          "dur": 0.4
+        }
+      ],
+      "variants": {
+        "manila": {
+          "description": "Classic golden-manila office file folder.",
+          "colors": {
+            "cover": "#e6c67c",
+            "tab": "#d4b060",
+            "paper": "#faf6eb",
+            "label": "#2b2d42"
+          },
+          "params": {
+            "width": 0.42,
+            "depth": 0.54,
+            "thickness": 0.065,
+            "open": 0
+          },
+          "size": {
+            "w": 0.475,
+            "h": 0.06,
+            "d": 0.54
+          },
+          "anchors": [
+            "top",
+            "front"
+          ],
+          "parts": [
+            "backCover",
+            "paper",
+            "topHinge",
+            "frontCover"
+          ]
+        },
+        "kitchen": {
+          "description": "Mint-green labelled folder.",
+          "colors": {
+            "cover": "#72b896",
+            "tab": "#5aa07e",
+            "paper": "#faf6eb",
+            "label": "#1d1b2e"
+          },
+          "params": {
+            "width": 0.42,
+            "depth": 0.54,
+            "thickness": 0.065,
+            "open": 0
+          },
+          "size": {
+            "w": 0.475,
+            "h": 0.06,
+            "d": 0.54
+          },
+          "anchors": [
+            "top",
+            "front"
+          ],
+          "parts": [
+            "backCover",
+            "paper",
+            "topHinge",
+            "frontCover"
+          ]
+        },
+        "living": {
+          "description": "Sky-blue labelled folder.",
+          "colors": {
+            "cover": "#69a2d9",
+            "tab": "#5289bf",
+            "paper": "#faf6eb",
+            "label": "#1d1b2e"
+          },
+          "params": {
+            "width": 0.42,
+            "depth": 0.54,
+            "thickness": 0.065,
+            "open": 0
+          },
+          "size": {
+            "w": 0.475,
+            "h": 0.06,
+            "d": 0.54
+          },
+          "anchors": [
+            "top",
+            "front"
+          ],
+          "parts": [
+            "backCover",
+            "paper",
+            "topHinge",
+            "frontCover"
+          ]
+        },
+        "urgent": {
+          "description": "Crimson top-secret dossier.",
+          "colors": {
+            "cover": "#c94c4c",
+            "tab": "#a83636",
+            "paper": "#faf6eb",
+            "label": "#f6ecd2"
+          },
+          "params": {
+            "width": 0.44,
+            "depth": 0.56,
+            "thickness": 0.07,
+            "open": 0
+          },
+          "size": {
+            "w": 0.495,
+            "h": 0.063,
+            "d": 0.56
+          },
+          "anchors": [
+            "top",
+            "front"
+          ],
+          "parts": [
+            "backCover",
+            "paper",
+            "topHinge",
+            "frontCover"
+          ]
+        }
+      }
+    }
+  }
+}
